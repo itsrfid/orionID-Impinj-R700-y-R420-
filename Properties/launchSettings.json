@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "ImpinjMiddleware": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:42358;http://localhost:42359"
+    }
+  }
+}

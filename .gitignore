@@ -1,0 +1,11 @@
+#Arvichos de visual studio
+.vs/
+*.vsidx
+appsettings.json 
+#Ignorar carpetas de compilacion
+bin/
+obj/
+Debug/
+Release/
+
+
