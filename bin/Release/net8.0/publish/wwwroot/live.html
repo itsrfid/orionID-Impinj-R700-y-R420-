@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lectura de Tags (Auto-Refresh)</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            margin: 10px;
+            text-align: center;
+        }
+
+        #updateTime {
+            text-align: center;
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        /* Contenedor que ocupa todo el espacio disponible */
+        .table-container {
+            flex: 1;
+            overflow: auto; /* Activa scroll */
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px; /* Para que no se comprima demasiado */
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            white-space: nowrap; /* Evita romper texto */
+        }
+
+        th {
+            background: #333;
+            color: white;
+            position: sticky;
+            top: 0; /* Encabezado siempre visible */
+            z-index: 1;
+        }
+
+        tr:nth-child(even) {
+            background: #f7f7f7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Lectura de Tags</h1>
+    <div id="updateTime">Cargando…</div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tag</th>
+                    <th>Read Time</th>
+                    <th>Antenna</th>
+                    <th>Reader IP</th>
+                </tr>
+            </thead>
+            <tbody id="tagsTable">
+                <tr><td colspan="4">Cargando datos…</td></tr>
+            </tbody>
+        </table>
+        <a href="/index.html"> Volver</a>
+    </div>
+    
+
+    <script>
+
+        let apiKey = "";
+        async function initApp() {
+            try {
+                //se le pide la clave al objeto appsettings.json
+                const res = await fetch('/api/config');
+                if (!res.ok) throw new Error("No fue posible cargar la configuración");
+
+                const data = await res.json();
+                apiKey = data.apikey;
+                console.log("Configuracion correcta");
+
+                //inicializamos las funciones
+                loadTags();
+                setInterval(loadTags, 6000);
+
+            } catch (e) {
+                console.log("error inesperado: " + e)
+                document.body.innerHTML = "<h1 style='color:red; padding:20px; text-align: center;'>Error fatal: No se pudo conectar con el servicio para obtener autorización.</h1 > ";
+            }
+        }
+
+        async function loadTags() {
+            try {
+                const res = await fetch('/api/tags',
+                    {
+                        headers: {
+                            'X-API-KEY': apiKey
+                        }
+                    });
+                const data = await res.json();
+
+                const tbody = document.getElementById("tagsTable");
+                tbody.innerHTML = "";
+
+                data.forEach(tag => {
+                    let row = document.createElement("tr");
+
+                    row.innerHTML = `
+                            <td>${tag.tag}</td>
+                            <td>${tag.readTime}</td>
+                            <td>${tag.antenna}</td>
+                            <td>${tag.readerIp}</td>
+                        `;
+
+                    tbody.appendChild(row);
+                });
+
+                document.getElementById("updateTime").innerText =
+                    "Última actualización: " + new Date().toLocaleTimeString();
+
+            } catch (e) {
+                console.error("Error al cargar tags:", e);
+            }
+        }
+
+        //Inicializamos la funcion initApp
+        initApp()
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+2026-01-28 12:08:10.168 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-28 12:08:10.282 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-28 12:08:10.284 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-28 12:08:10.295 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-28 12:08:11.376 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-28 12:08:12.186 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-28 12:08:12.258 -06:00 [INF] Cantidad de antenas cargadas desde JSON: 4
+2026-01-28 12:08:12.265 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-28 12:08:12.267 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-28 12:08:12.267 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-28 12:08:12.268 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-28 12:08:12.407 -06:00 [INF] Antena: 1 | Activa: true | Potencia: 30 Dbm | Sensibilidad: -70 Dbm
+2026-01-28 12:08:12.413 -06:00 [INF] Antena: 2 | Activa: true | Potencia: 25 Dbm | Sensibilidad: -70 Dbm
+2026-01-28 12:08:12.415 -06:00 [INF] Antena: 3 | Activa: true | Potencia: 20 Dbm | Sensibilidad: -70 Dbm
+2026-01-28 12:08:12.417 -06:00 [INF] Antena: 4 | Activa: true | Potencia: 10 Dbm | Sensibilidad: -70 Dbm
+2026-01-28 12:08:12.420 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-28 12:08:12.421 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-28 12:08:12.422 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-01-28 12:08:12.423 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-28 12:08:12.424 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-28 12:08:33.474 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-28 12:08:33.538 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-28 12:08:33.540 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-28 12:08:33.541 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-01-28 12:13:27.446 -06:00 [ERR] Error de Octane SDK leyendo tags desde el lector 169.254.55.7
+Impinj.OctaneSdk.OctaneSdkException: NotConnected
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckResult(Result result)
+   at Impinj.OctaneSdk.SpeedwayReader.QueryTags(Int32 seconds)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.PollTags() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 185
+2026-01-28 12:13:27.449 -06:00 [WRN] Conexión perdida con el lector 169.254.55.7. Motivo: OctaneSdkException en PollTags. Iniciando reconexión.
+2026-01-28 12:13:27.452 -06:00 [INF] Reintentando conexión con el lector 169.254.55.7...
+2026-01-28 12:13:27.453 -06:00 [WRN] Evento Disconnected recibido para el lector 169.254.55.7
+2026-01-28 12:13:27.466 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-28 12:13:37.481 -06:00 [INF] Reintentando conexión con el lector 169.254.55.7...
+2026-01-28 12:13:37.495 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-28 12:13:47.505 -06:00 [INF] Reintentando conexión con el lector 169.254.55.7...
+2026-01-28 12:13:47.516 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-28 12:13:57.525 -06:00 [INF] Reintentando conexión con el lector 169.254.55.7...
+2026-01-28 12:13:57.536 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-28 12:14:07.544 -06:00 [INF] Reintentando conexión con el lector 169.254.55.7...
+2026-01-28 12:14:28.592 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-28 12:14:38.601 -06:00 [INF] Reintentando conexión con el lector 169.254.55.7...
+2026-01-28 12:14:46.208 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-28 12:14:46.371 -06:00 [INF] Cantidad de antenas cargadas desde JSON: 4
+2026-01-28 12:14:46.371 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-28 12:14:46.372 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-28 12:14:46.372 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-28 12:14:46.373 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-28 12:14:46.479 -06:00 [INF] Antena: 1 | Activa: true | Potencia: 30 Dbm | Sensibilidad: -70 Dbm
+2026-01-28 12:14:46.480 -06:00 [INF] Antena: 2 | Activa: true | Potencia: 25 Dbm | Sensibilidad: -70 Dbm
+2026-01-28 12:14:46.482 -06:00 [INF] Antena: 3 | Activa: true | Potencia: 20 Dbm | Sensibilidad: -70 Dbm
+2026-01-28 12:14:46.483 -06:00 [INF] Antena: 4 | Activa: true | Potencia: 10 Dbm | Sensibilidad: -70 Dbm
+2026-01-28 12:14:46.484 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-28 12:14:46.485 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-28 12:14:46.486 -06:00 [INF] Reconectado correctamente al lector 169.254.55.7

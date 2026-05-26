@@ -18,14 +18,8 @@ namespace ImpinjMiddleware.Database
                 connection.Open();
 
                 const string query = @"
-                    IF NOT EXISTS (
-                        SELECT 1 FROM lector 
-                        WHERE RFID = @tag AND ip_lector = @reader
-                    )
-                    BEGIN
-                        INSERT INTO lector (RFID, date, antenna, ip_lector)
-                        VALUES (@tag, @date, @antenna, @reader);
-                    END";
+                    INSERT INTO RfidReads (Tag, ReadTime, Antenna, ReaderIp)
+                    VALUES (@tag, @date, @antenna, @reader);";
 
                 using var command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@tag", tag.Tag);
@@ -61,8 +55,8 @@ namespace ImpinjMiddleware.Database
                 connection.Open();
 
                 var sql = new StringBuilder();
-                sql.Append("SELECT TOP (@limit) RFID, date, antenna, ip_lector ");
-                sql.Append("FROM lector WHERE 1 = 1 ");
+                sql.Append("SELECT TOP (@limit) Tag, ReadTime, Antenna, ReaderIp ");
+                sql.Append("FROM RfidReads WHERE 1 = 1 ");
 
                 using var command = new SqlCommand();
                 command.Connection = connection;
@@ -70,29 +64,29 @@ namespace ImpinjMiddleware.Database
 
                 if (!string.IsNullOrWhiteSpace(readerIp))
                 {
-                    sql.Append("AND ip_lector = @readerIp ");
+                    sql.Append("AND ReaderIp = @readerIp ");
                     command.Parameters.AddWithValue("@readerIp", readerIp);
                 }
 
                 if (from.HasValue)
                 {
-                    sql.Append("AND date >= @from ");
+                    sql.Append("AND ReadTime >= @from ");
                     command.Parameters.AddWithValue("@from", from.Value);
                 }
 
                 if (to.HasValue)
                 {
-                    sql.Append("AND date <= @to ");
+                    sql.Append("AND ReadTime <= @to ");
                     command.Parameters.AddWithValue("@to", to.Value);
                 }
 
                 if (!string.IsNullOrWhiteSpace(tag))
                 {
-                    sql.Append("AND RFID = @tag ");
+                    sql.Append("AND Tag = @tag ");
                     command.Parameters.AddWithValue("@tag", tag);
                 }
 
-                sql.Append("ORDER BY date DESC;");
+                sql.Append("ORDER BY ReadTime DESC;");
                 command.CommandText = sql.ToString();
 
                 using var reader = command.ExecuteReader();

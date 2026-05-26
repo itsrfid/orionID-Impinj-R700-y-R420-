@@ -57,14 +57,14 @@ namespace ImpinjMiddleware.Database
                     connection.Open();
 
                     string createTableQuery = @"
-                        IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'lector')
+                        IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'RfidReads')
                         BEGIN
-                            CREATE TABLE lector (
-                                id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-                                RFID NVARCHAR(24) NOT NULL,
-                                date DATETIME NULL,
-                                antenna INT NULL,
-                                ip_lector NVARCHAR(39) NULL
+                            CREATE TABLE RfidReads (
+                                Id INT IDENTITY PRIMARY KEY,
+                                Tag NVARCHAR(100),
+                                ReadTime DATETIME,
+                                Antenna INT,
+                                ReaderIp NVARCHAR(50)
                             )
                         END";
 
@@ -76,11 +76,11 @@ namespace ImpinjMiddleware.Database
 
                 if (dbCreated)
                 {
-                    Log.Information("Tabla Lector creada/verificada en la nueva base de datos {Database}.", databaseName);
+                    Log.Information("Tabla RfidReads creada/verificada en la nueva base de datos {Database}.", databaseName);
                 }
                 else
                 {
-                    Log.Information("Tabla Lector verificada en la base de datos existente {Database}.", databaseName);
+                    Log.Information("Tabla RfidReads verificada en la base de datos existente {Database}.", databaseName);
                 }
             }
             catch (SqlException e)

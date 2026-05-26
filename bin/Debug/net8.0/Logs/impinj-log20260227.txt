@@ -1,0 +1,298 @@
+2026-02-27 08:38:53.033 -06:00 [ERR] Error al crear/verificar la base de datos y tablas
+Microsoft.Data.SqlClient.SqlException (0x80131904): Login failed for user 'itsrfiduser'.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 taskCompletionSource, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open()
+   at ImpinjMiddleware.Database.DatabaseInitializer.EnsureDatabaseAndTables() in C:\Users\user\source\repos\middleWare\Database\DatabaseInitializer.cs:line 22
+ClientConnectionId:963bcbcb-9968-498a-92d6-608323917f50
+Error Number:18456,State:1,Class:14
+2026-02-27 08:38:53.153 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 08:38:53.206 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 08:38:54.456 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 08:38:54.553 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-02-27 08:38:54.591 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-02-27 08:38:54.593 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-02-27 08:38:54.595 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 08:38:54.596 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 08:38:54.768 -06:00 [FTL] Middleware falló al iniciar
+System.IO.DirectoryNotFoundException: C:\Users\user\source\repos\middleWare\wwwroot\
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root, ExclusionFilters filters)
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.<>c.<UseStaticWebAssetsCore>b__1_0(String contentRoot)
+   at Microsoft.AspNetCore.StaticWebAssets.ManifestStaticWebAssetFileProvider..ctor(StaticWebAssetManifest manifest, Func`2 fileProviderFactory)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssetsCore(IWebHostEnvironment environment, Stream manifest)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssets(IWebHostEnvironment environment, IConfiguration configuration)
+   at Microsoft.AspNetCore.Hosting.BootstrapHostBuilder.RunDefaultCallbacks()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.InitializeHosting(BootstrapHostBuilder bootstrapHostBuilder)
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder..ctor(WebApplicationOptions options, Action`1 configureDefaults)
+   at Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(String[] args)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 21
+2026-02-27 08:43:45.336 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 08:43:45.508 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 08:43:45.509 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 08:43:45.546 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 08:43:45.580 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 08:43:45.637 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-02-27 08:43:45.704 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-02-27 08:43:45.705 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-02-27 08:43:45.711 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 08:43:45.712 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 08:43:45.787 -06:00 [FTL] Middleware falló al iniciar
+System.IO.DirectoryNotFoundException: C:\Users\user\source\repos\middleWare\wwwroot\
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root, ExclusionFilters filters)
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.<>c.<UseStaticWebAssetsCore>b__1_0(String contentRoot)
+   at Microsoft.AspNetCore.StaticWebAssets.ManifestStaticWebAssetFileProvider..ctor(StaticWebAssetManifest manifest, Func`2 fileProviderFactory)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssetsCore(IWebHostEnvironment environment, Stream manifest)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssets(IWebHostEnvironment environment, IConfiguration configuration)
+   at Microsoft.AspNetCore.Hosting.BootstrapHostBuilder.RunDefaultCallbacks()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.InitializeHosting(BootstrapHostBuilder bootstrapHostBuilder)
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder..ctor(WebApplicationOptions options, Action`1 configureDefaults)
+   at Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(String[] args)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 21
+2026-02-27 09:00:38.237 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 09:00:38.863 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 09:00:38.865 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 09:00:38.904 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 09:00:38.946 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 09:00:39.019 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-02-27 09:00:39.094 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-02-27 09:00:39.094 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-02-27 09:00:39.095 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 09:00:39.096 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 09:00:39.166 -06:00 [FTL] Middleware falló al iniciar
+System.IO.DirectoryNotFoundException: C:\Users\user\source\repos\middleWare\wwwroot\
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root, ExclusionFilters filters)
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.<>c.<UseStaticWebAssetsCore>b__1_0(String contentRoot)
+   at Microsoft.AspNetCore.StaticWebAssets.ManifestStaticWebAssetFileProvider..ctor(StaticWebAssetManifest manifest, Func`2 fileProviderFactory)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssetsCore(IWebHostEnvironment environment, Stream manifest)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssets(IWebHostEnvironment environment, IConfiguration configuration)
+   at Microsoft.AspNetCore.Hosting.BootstrapHostBuilder.RunDefaultCallbacks()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.InitializeHosting(BootstrapHostBuilder bootstrapHostBuilder)
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder..ctor(WebApplicationOptions options, Action`1 configureDefaults)
+   at Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(String[] args)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 21
+2026-02-27 09:09:35.135 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 09:09:35.222 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 09:09:35.223 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 09:09:35.260 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 09:09:35.302 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 09:09:35.363 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-02-27 09:09:35.437 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-02-27 09:09:35.438 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-02-27 09:09:35.439 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 09:09:35.440 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 09:09:35.504 -06:00 [FTL] Middleware falló al iniciar
+System.IO.DirectoryNotFoundException: C:\Users\user\source\repos\middleWare\wwwroot\
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root, ExclusionFilters filters)
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.<>c.<UseStaticWebAssetsCore>b__1_0(String contentRoot)
+   at Microsoft.AspNetCore.StaticWebAssets.ManifestStaticWebAssetFileProvider..ctor(StaticWebAssetManifest manifest, Func`2 fileProviderFactory)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssetsCore(IWebHostEnvironment environment, Stream manifest)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssets(IWebHostEnvironment environment, IConfiguration configuration)
+   at Microsoft.AspNetCore.Hosting.BootstrapHostBuilder.RunDefaultCallbacks()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.InitializeHosting(BootstrapHostBuilder bootstrapHostBuilder)
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder..ctor(WebApplicationOptions options, Action`1 configureDefaults)
+   at Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(String[] args)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 21
+2026-02-27 10:11:33.115 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 10:11:33.313 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 10:11:33.315 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 10:11:33.383 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 10:11:34.297 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 10:11:34.517 -06:00 [FTL] Middleware falló al iniciar
+System.IO.DirectoryNotFoundException: C:\Users\user\source\repos\middleWare\wwwroot\
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root, ExclusionFilters filters)
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.<>c.<UseStaticWebAssetsCore>b__1_0(String contentRoot)
+   at Microsoft.AspNetCore.StaticWebAssets.ManifestStaticWebAssetFileProvider..ctor(StaticWebAssetManifest manifest, Func`2 fileProviderFactory)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssetsCore(IWebHostEnvironment environment, Stream manifest)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssets(IWebHostEnvironment environment, IConfiguration configuration)
+   at Microsoft.AspNetCore.Hosting.BootstrapHostBuilder.RunDefaultCallbacks()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.InitializeHosting(BootstrapHostBuilder bootstrapHostBuilder)
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder..ctor(WebApplicationOptions options, Action`1 configureDefaults)
+   at Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(String[] args)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 21
+2026-02-27 10:15:49.539 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 10:15:49.622 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 10:15:49.623 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 10:15:49.664 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 10:15:49.711 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 10:15:49.888 -06:00 [FTL] Middleware falló al iniciar
+System.IO.DirectoryNotFoundException: C:\Users\user\source\repos\middleWare\wwwroot\
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root, ExclusionFilters filters)
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.<>c.<UseStaticWebAssetsCore>b__1_0(String contentRoot)
+   at Microsoft.AspNetCore.StaticWebAssets.ManifestStaticWebAssetFileProvider..ctor(StaticWebAssetManifest manifest, Func`2 fileProviderFactory)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssetsCore(IWebHostEnvironment environment, Stream manifest)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssets(IWebHostEnvironment environment, IConfiguration configuration)
+   at Microsoft.AspNetCore.Hosting.BootstrapHostBuilder.RunDefaultCallbacks()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.InitializeHosting(BootstrapHostBuilder bootstrapHostBuilder)
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder..ctor(WebApplicationOptions options, Action`1 configureDefaults)
+   at Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(String[] args)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 21
+2026-02-27 10:18:31.638 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 10:18:31.717 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 10:18:31.719 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 10:18:31.751 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 10:18:31.798 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 10:18:32.019 -06:00 [FTL] Middleware falló al iniciar
+System.IO.DirectoryNotFoundException: C:\Users\user\source\repos\middleWare\wwwroot\
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root, ExclusionFilters filters)
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.<>c.<UseStaticWebAssetsCore>b__1_0(String contentRoot)
+   at Microsoft.AspNetCore.StaticWebAssets.ManifestStaticWebAssetFileProvider..ctor(StaticWebAssetManifest manifest, Func`2 fileProviderFactory)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssetsCore(IWebHostEnvironment environment, Stream manifest)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssets(IWebHostEnvironment environment, IConfiguration configuration)
+   at Microsoft.AspNetCore.Hosting.BootstrapHostBuilder.RunDefaultCallbacks()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.InitializeHosting(BootstrapHostBuilder bootstrapHostBuilder)
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder..ctor(WebApplicationOptions options, Action`1 configureDefaults)
+   at Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(String[] args)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 21
+2026-02-27 10:30:16.554 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 10:30:16.634 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 10:30:16.635 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 10:30:16.668 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 10:30:16.704 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 10:30:16.865 -06:00 [FTL] Middleware falló al iniciar
+System.IO.DirectoryNotFoundException: C:\Users\user\source\repos\middleWare\wwwroot\
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root, ExclusionFilters filters)
+   at Microsoft.Extensions.FileProviders.PhysicalFileProvider..ctor(String root)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.<>c.<UseStaticWebAssetsCore>b__1_0(String contentRoot)
+   at Microsoft.AspNetCore.StaticWebAssets.ManifestStaticWebAssetFileProvider..ctor(StaticWebAssetManifest manifest, Func`2 fileProviderFactory)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssetsCore(IWebHostEnvironment environment, Stream manifest)
+   at Microsoft.AspNetCore.Hosting.StaticWebAssets.StaticWebAssetsLoader.UseStaticWebAssets(IWebHostEnvironment environment, IConfiguration configuration)
+   at Microsoft.AspNetCore.Hosting.BootstrapHostBuilder.RunDefaultCallbacks()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.InitializeHosting(BootstrapHostBuilder bootstrapHostBuilder)
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder..ctor(WebApplicationOptions options, Action`1 configureDefaults)
+   at Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(String[] args)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 21
+2026-02-27 10:42:53.691 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 10:42:53.774 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 10:42:53.776 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 10:42:53.814 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 10:42:53.859 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 10:42:54.660 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-02-27 10:42:54.752 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-02-27 10:42:54.755 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-02-27 10:42:54.756 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-02-27 10:42:54.757 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 10:42:54.758 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 10:43:15.832 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-02-27 10:43:15.883 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-02-27 10:43:15.884 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-02-27 10:43:15.885 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-02-27 10:43:54.431 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 10:43:54.515 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 10:43:54.516 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 10:43:54.550 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 10:43:54.587 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 10:43:55.354 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-02-27 10:43:55.460 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-02-27 10:43:55.464 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-02-27 10:43:55.466 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-02-27 10:43:55.466 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 10:43:55.467 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 11:13:47.325 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 11:13:47.611 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 11:13:47.612 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 11:13:47.653 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 11:13:47.750 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 11:13:48.706 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-02-27 11:13:48.797 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-02-27 11:13:48.801 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-02-27 11:13:48.802 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-02-27 11:13:48.803 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 11:13:48.803 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 11:14:09.868 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-02-27 11:14:09.928 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-02-27 11:14:09.929 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-02-27 11:14:09.930 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-02-27 11:14:39.912 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 11:14:39.994 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 11:14:39.995 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 11:14:40.029 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 11:14:40.071 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 11:14:40.853 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-02-27 11:14:40.960 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-02-27 11:14:40.964 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-02-27 11:14:40.965 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-02-27 11:14:40.965 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 11:14:40.966 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 11:15:02.011 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-02-27 11:15:02.041 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-02-27 11:15:02.042 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-02-27 11:15:02.042 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-02-27 13:53:15.511 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-02-27 13:53:15.607 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-02-27 13:53:15.609 -06:00 [INF] Iniciando Impinj Middleware
+2026-02-27 13:53:15.751 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-02-27 13:53:15.812 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-02-27 13:53:16.623 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-02-27 13:53:16.721 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-02-27 13:53:16.724 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-02-27 13:53:16.725 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-02-27 13:53:16.725 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-02-27 13:53:16.726 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-02-27 13:53:37.778 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-02-27 13:53:37.857 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-02-27 13:53:37.858 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-02-27 13:53:37.859 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-02-27 13:55:22.865 -06:00 [DBG] Tag 00004516465800010000000000019794 insertado desde el lector 169.254.55.7
+2026-02-27 13:55:22.868 -06:00 [DBG] Tag 300833B2DDD9014000000000 insertado desde el lector 169.254.55.7
+2026-02-27 13:55:22.869 -06:00 [DBG] Tag AABB000093DC560000000000 insertado desde el lector 169.254.55.7
+2026-02-27 13:55:22.870 -06:00 [DBG] Tag E20047166E806422068C010A insertado desde el lector 169.254.55.7
+2026-02-27 13:55:22.871 -06:00 [DBG] Tag E20047166DB06422067F0106 insertado desde el lector 169.254.55.7
+2026-02-27 13:55:22.873 -06:00 [DBG] Tag 0000000123456789 insertado desde el lector 169.254.55.7
+2026-02-27 13:55:52.831 -06:00 [DBG] Tag E20047166A00642206440112 insertado desde el lector 169.254.55.7

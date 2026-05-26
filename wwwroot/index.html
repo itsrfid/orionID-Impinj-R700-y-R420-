@@ -1,384 +1,480 @@
 <!doctype html>
 <html lang="es">
 <head>
-	<meta charset="utf-8" />
-	<title>Impinj Middleware – Panel</title>
-	<link rel="icon" href="data:,">
-	<!-- CDN Adminkit -->
-	<link rel="stylesheet" href="https://unpkg.com/@adminkit/core@latest/dist/css/app.css">
-	<script src="https://unpkg.com/@adminkit/core@latest/dist/js/app.js"></script>
-	<!-- CDN bootstrap -->
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-	<!-- CDN bootstrap icons -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-	<!-- styles -->
-	<link rel="stylesheet" href="/css/styles.css">
+    <meta charset="utf-8" />
+    <title>Impinj Middleware – Panel</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+            color: #222;
+        }
+
+        header {
+            background: #1f2933;
+            color: #fff;
+            padding: 16px 24px;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 22px;
+            }
+
+            header .subtitle {
+                font-size: 12px;
+                opacity: .8;
+                margin-top: 4px;
+            }
+
+        main {
+            padding: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 2fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 16px 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            font-size: 14px;
+        }
+
+            .card h2 {
+                margin-top: 0;
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+
+            .card h3 {
+                margin-top: 12px;
+                font-size: 14px;
+                margin-bottom: 4px;
+            }
+
+        .small {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .reader-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            background: #fafafa;
+        }
+
+        .ok {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .error {
+            color: #b91c1c;
+            font-weight: 600;
+        }
+
+        pre {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            max-height: 260px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        code {
+            font-family: Consolas, Menlo, Monaco, monospace;
+            background: #f3f4f6;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-size: 11px;
+            background: #e5e7eb;
+            color: #374151;
+            margin-left: 6px;
+        }
+
+        .input-row {
+            margin: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        select, button {
+            font-size: 12px;
+            padding: 4px 8px;
+        }
+
+        button {
+            cursor: pointer;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
+            background: #111827;
+            color: #fff;
+        }
+
+            button:hover {
+                background: #1f2937;
+            }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
 </head>
 <body>
-	<div id="toast-container" class="toast-container top-0 start-50 translate-middle-x p-3"></div>
-	<!-- Navbar -->
-	<nav class="navbar">
-		<div class="container-fluid">
-			<!-- Impinj Middleware RFID -->
-			<a class="navbar-brand-orion" href="#">
-				<img src="resources/images/OrionID_logo-removebg.png" alt="OrionID Logo" class="orion-logo-img">
-			</a>
-			<ul class="nav justify-content-end text-white">
-				Panel de estado · Lectores Impinj → SQL Server remoto · API HTTP y Servicio de Windows
-			</ul>
-		</div>
-	</nav>
-	<div id="error-box" class="mt-3" style="padding:3px;"></div>
-	<main class="content">
-		<div class="container-fluid p-0">
-			<!-- Titulo y fecha -->
-			<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-2 mb-xl-4 text-white" style="padding-top: 50px;">
-				<div class="d-none d-sm-flex align-items-center gap-2 flex-wrap">
-					<h5 class="card-title" id="lectores">1. Estado de los Lectores RFID</h5><span>En esta sección se muestra el estado actual de los lectores configurados en </span><code>ReaderIPs</code>
-				</div>
-				<div class="text-end">
-					<div id="fechayhora"></div>
-				</div>
-			</div>
-			<!-- row 1 | 4 Cards -->
-			<div class="row">
-				<div class="col-12">
-					<!-- Card IP Lectores -->
-					<div id="readers-container"></div>
-				</div>
-			</div>
-			<!-- row 2 | 3 Cards -->
-			<div class="row">
-				<!-- Card Tabla ultimos 20 tags -->
-				<div class="col-xl-12 col-xxl-12 d-flex">
-					<div class="card flex-fill w-100">
-						<div class="card-header d-flex justify-content-between align-items-center">
-							<h5 class="card-title mb-0">Lectura de Tags</h5>
-							<span id="updateTime" class="mt-2 text-muted"></span>
-						</div>
-						<div class="card-body">
-							<div class="small mb-2">
-								Esta tabla solo trae las ultimas 20 lecturas recientes
-							</div><br />
-							<div class="table-container flex-fill">
-								<table class="table table-dark table-hover mb-0">
-									<thead>
-										<tr>
-											<th>Tag</th>
-											<th>Fecha y Hora</th>
-											<th>Antena</th>
-											<th>IP Lector</th>
-										</tr>
-									</thead>
-									<tbody id="tagsTable">
-										<!-- Filas se llenan por JS -->
-									</tbody>
-								</table>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<!-- row 3 | 3 Cards -->
-			<div class="row">
-				<!-- Card Logs en vivo -->
-				<div class="col-xl-6 col-xxl-8 d-flex">
-					<div class="card flex-fill w-100">
-						<div class="card-header">
-							<h5 class="card-title mb-0" id="log-vivo">2. Logs en Vivo</h5>
-						</div>
-						<div class="card-body pt-2 pb-3">
-							<div class="small">
-								Últimas líneas del log (desde <code>/api/logs</code>). El archivo se guarda en
-								<code>Logs/impinj-log*.txt</code> junto al ejecutable.
-							</div><br>
-							<pre id="logs-box" style="height:420px; overflow:auto;"></pre>
-						</div>
-					</div>
-				</div>
-				<div class="col-xl-6 col-xxl-4">
-					<div class="row">
-						<!-- Card Nivel de Logging -->
-						<div class="col-md-6 col-xl-12 mb-3">
-							<div class="card flex-fill h-100">
-								<div class="card-header">
-									<h5 class="card-title mb-0" id="nivel-logging">3. Nivel de Logging</h5>
-								</div>
-								<div class="card-body pt-2 pb-3 justify-content-center">
-									<div class="row align-items-center">
-										<div class="col-3 text-end">
-											<label for="log-level-select" class="small">Nivel : </label>
-										</div>
-										<div class="col-6">
-											<select class="form-select bg-dark text-white" id="log-level-select">
-												<option value="Verbose">Verbose</option>
-												<option value="Debug">Debug</option>
-												<option value="Information">Information</option>
-												<option value="Warning">Warning</option>
-												<option value="Error">Error</option>
-												<option value="Fatal">Fatal</option>
-											</select>
-										</div>
-										<div class="col-3">
-											<button type="button" class="btn btn-outline-success" onclick="changeLogLevel()">Aplicar</button>
-										</div>
-									</div>
-								</div>
-								<div class="card-footer text-center">
-									<span id="log-level-output"></span>
-								</div>
-							</div>
-						</div>
-						<!-- Card Endpoints API -->
-						<div class="col-md-6 col-xl-12 mb-3">
-							<div class="card flex-fill h-100">
-								<div class="card-header">
-									<h5 class="card-title mb-0" id="endpoints">6. Endpoints de la API</h5>
-								</div>
-								<div class="card-body d-flex">
-									<div class="align-self-center w-100">
-										<ul class="small">
-											<li><code>GET /</code> – Panel HTML (este dashboard).</li>
-											<li><code>GET /api/info</code> – Info básica de la app.</li>
-											<li><code>GET /api/health</code> – Health check simple.</li>
-											<li><code>GET /api/readers</code> – Estado de lectores.</li>
-											<li><code>GET /api/tags</code> – Lecturas con filtros opcionales.</li>
-											<li><code>GET /api/tags/{tag}</code> – Historial de un EPC específico.</li>
-											<li><code>GET /api/logs?lines=N</code> – Últimas N líneas del log.</li>
-											<li><code>GET /api/logging/level</code> – Nivel actual de log.</li>
-											<li><code>POST /api/logging/level/{level}</code> – Cambiar nivel de log.</li>
-											<li><code>GET /api/readers/{readerip}/antennas</code> – Antenas del lector.</li>
-											<li><code>POST /api/readers/{readerip}/antenas/{portNumber: int} </code> – Cambiar configuración antena.</li>
-										</ul>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<!-- row 4 | 2 Cards -->
-			<div class="row">
-				<!-- Card Servicio de Windows -->
-				<div class="col-12 col-md-12 col-xxl-5 d-flex order-3 order-xxl-2">
-					<div class="card flex-fill w-100">
-						<div class="card-header">
-							<h5 class="card-title mb-0" id="uso-windows">4. Uso como servicio Windows</h5>
-						</div>
-						<div class="card-body px-4">
-							<div class="small">
-								El ejecutable está preparado con <code>UseWindowsService()</code>, por lo que puede ejecutarse
-								como servicio controlado por Windows.
-							</div><br>
-							<!-- Acordion configuracion 4.1 - 4.2 -->
-							<div class="accordion" id="accordionExample2">
-								<div class="accordion-item">
-									<h2 class="accordion-header">
-										<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFourOne" aria-expanded="true" aria-controls="collapseOne">
-											4.1. Instalación del servicio
-										</button>
-									</h2>
-									<div id="collapseFourOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample2">
-										<div class="accordion-body">
-											<div class="row">
-												<div class="col-5">
-													<div class="small">
-														<br><br>
-														1) Publicar el proyecto en una carpeta (por ejemplo <code>C:\RFID\ImpinjMiddleware\</code>).<br><br>
-														2) Copiar <code>ImpinjMiddleware.exe</code>, <code>appsettings.json</code>, <code>wwwroot</code> y demás archivos a esa ruta.<br><br>
-														3) Abrir <strong>PowerShell como administrador</strong> y ejecutar:
-													</div>
-												</div>
-												<div class="col-7">
-													<pre>New-Service `
-														-Name "ImpinjMiddleware" `
-														-BinaryPathName "C:\RFID\ImpinjMiddleware\ImpinjMiddleware.exe" `
-														-DisplayName "Impinj Middleware RFID" `
-														-Description "Servicio que lee tags de lectores Impinj y almacena en SQL Server remoto" `
-														-StartupType Automatic</pre>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-								<div class="accordion-item">
-									<h2 class="accordion-header">
-										<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFourTwo" aria-expanded="false" aria-controls="collapseTwo">
-											4.2. Inicio y parada
-										</button>
-									</h2>
-									<div id="collapseFourTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample2">
-										<div class="accordion-body">
-											<div class="row">
-												<div class="col-6">
-													<div class="small">
-														Al ejecutarse como servicio:<br><br>
-														- No depende de ninguna consola abierta.<br><br>
-														- Se inicia automáticamente con Windows si el tipo es <code>Automatic</code>.<br><br>
-														- El panel web sigue disponible en la URL configurada en <code>ApiUrl</code>.
-													</div>
-												</div>
-												<div class="col-5">
-													<pre>
-														Start-Service -Name "ImpinjMiddleware"
-														Stop-Service  -Name "ImpinjMiddleware"
-														Restart-Service -Name "ImpinjMiddleware"
-													</pre>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<!-- Card Configuracion -->
-				<div class="col-12 col-md-12 col-xxl-7 d-flex order-3 order-xxl-2">
-					<div class="card flex-fill w-100">
-						<div class="card-header">
-							<h5 class="card-title mb-0" id="config-pincipal">5. Configuración Principal</h5>
-						</div>
-						<div class="card-body px-4">
-							<div class="small">
-								Toda la configuración se encuentra en <code>appsettings.json</code>
-							</div><br>
-							<!-- Acordion configuracion 5.1 - 5.2 - 5.3 -->
-							<div class="accordion" id="accordionExample">
-								<div class="accordion-item">
-									<h2 class="accordion-header">
-										<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-											5.1. Base de datos remota (SQL Server)
-										</button>
-									</h2>
-									<div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
-										<div class="accordion-body">
-											<div class="row">
-												<div class="col-7">
-													<div class="small">
-														Ejemplo de cadena de conexión hacia un SQL remoto (puerto 1433 o el que tenga la instancia):<br><br>
-														Recomendaciones:<br>
-														<ul>
-															<li>Verificar conectividad (ping y telnet/PortQuery al puerto de SQL Server).</li>
-															<li>Asegurarse de que el firewall permita el acceso desde el servidor donde corre el middleware.</li>
-															<li>Usar credenciales con permisos mínimos necesarios.</li>
-														</ul>
-													</div>
-												</div>
-												<div class="col-5">
-													<pre>"ConnectionStrings": {
-													"DefaultConnection": 
-														"Server=192.168.1.67,1433;Database=TagsReadDB;
-														User Id=itsrfiduser;Password=********;
-														Encrypt=True;TrustServerCertificate=True;"
-												}</pre>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-								<div class="accordion-item">
-									<h2 class="accordion-header">
-										<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-											5.2. Lectores y parámetros
-										</button>
-									</h2>
-									<div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-										<div class="accordion-body">
-											<div class="row">
-												<div class="col-7">
-													<ul>
-														<li><code>ApiUrl</code> – URL donde se expone la API HTTP.</li>
-														<li><code>MaxReaders</code> – máximo número de lectores a inicializar segun la licencia.</li>
-														<li><code>ApiSettings</code> - Clabe para proteger la API</li>
-														<li><code>ReaderIPs</code> – lista de IPs de lectores Impinj Speedway.</li>
-														<li><code>ReaderPollingInterval</code> – intervalo (ms) entre llamadas.</li>
-														<li><code>ReaderLivenessSeconds</code> – tiempo máximo sin lecturas para considerar “inactivo”.</li>
-													</ul>
-												</div>
-												<div class="col-5">
-													<pre>"ApiUrl": "http://0.0.0.0:5000",
-													"MaxReaders": 5,
-													"ApiSettings": {
-														"Key": "Ingrese-aqui-tu-clave-super-secreta"},
-													"ReaderIPs": [
-														"169.254.55.7" ],
-													"ReaderPollingInterval": 5000,
-													"ReaderLivenessSeconds": 60</pre>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-								<div class="accordion-item">
-									<h2 class="accordion-header">
-										<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-											5.3. Logging (Serilog)
-										</button>
-									</h2>
-									<div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
-										<div class="accordion-body">
-											<div class="row">
-												<div class="col-7">
-													El nivel se puede cambiar en tiempo de ejecución via API o desde este panel (sección 3)
-												</div>
-												<div class="col-5">
-													<pre>
-													"Serilog": {
-														"MinimumLevel": "Information",
-														"WriteToConsole": true,
-														"WriteToFile": true,
-														"WriteToEventLog": false
-													}
-												</pre>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</main>
-	<!-- Footer -->
-	<footer class="footer bg-bluedark fixed-bottom">
-		<div class="container-fluid">
-			<div class="row text-muted">
-				<div class="col-3 text-start">
-					<p class="mb-0">
-						<strong>OrionID</strong> &copy; 2026 | ITS RFID SA DE CV
-					</p>
-				</div>
-				<div class="col-9 text-end">
-					<ul class="list-inline">
-						<li class="list-inline-item">
-							<a class="text-muted link-section" href="#lectores">1. Estado de los Lectores RFID </a>
-						</li>
-						<li class="list-inline-item">
-							<a class="text-muted link-section" href="#log-vivo">2. Logs en Vivo </a>
-						</li>
-						<li class="list-inline-item">
-							<a class="text-muted link-section" href="#nivel-logging">3. Nivel de Logging </a>
-						</li>
-						<li class="list-inline-item">
-							<a class="text-muted link-section" href="#uso-windows">4. Uso como servicio Windows </a>
-						</li>
-						<li class="list-inline-item">
-							<a class="text-muted link-section" href="#config-pincipal">5. Configuración Principal </a>
-						</li>
-						<li class="list-inline-item">
-							<a class="text-muted link-section" href="#endpoints">6. Endpoints de la API </a>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</footer>
-	<!-- JS -->
-	<script src="/js/app.js"></script>
+    <header>
+        <h1>Impinj Middleware RFID</h1>
+        <div class="subtitle">
+            Panel de estado · Lectores Impinj → SQL Server remoto · API HTTP y servicio de Windows
+        </div>
+    </header>
+
+    <main>
+        <div class="grid">
+            <!-- Columna izquierda -->
+            <div class="card">
+                <h2>1. Estado de lectores</h2>
+                <div class="small">
+                    Esta sección muestra el estado actual de los lectores configurados en <code>ReaderIPs</code>.
+                </div>
+                <div id="readers-container" style="margin-top: 10px;">
+                    Cargando estado de lectores...
+                </div>
+
+                <h2 style="margin-top: 18px;">2. Logs en vivo</h2>
+                <div class="small">
+                    Últimas líneas del log (desde <code>/api/logs</code>). El archivo se guarda en
+                    <code>Logs/impinj-log*.txt</code> junto al ejecutable.
+                </div>
+                <pre id="logs-box">Cargando logs...</pre>
+
+                <h2 style="margin-top: 18px;">3. Nivel de logging</h2>
+                <div class="small">
+                    Puedes cambiar el nivel de detalle del log en caliente (útil para diagnóstico puntual).
+                </div>
+                <div class="input-row">
+                    <label for="log-level-select" class="small">Nivel:</label>
+                    <select id="log-level-select">
+                        <option value="Verbose">Verbose</option>
+                        <option value="Debug">Debug</option>
+                        <option value="Information" selected>Information</option>
+                        <option value="Warning">Warning</option>
+                        <option value="Error">Error</option>
+                        <option value="Fatal">Fatal</option>
+                    </select>
+                    <button type="button" onclick="changeLogLevel()">Aplicar</button>
+                </div>
+                <div id="log-level-msg" class="small"></div>
+            </div>
+
+            <!-- Columna derecha -->
+            <div class="card">
+                <h2>4. Uso como servicio de Windows</h2>
+                <div class="small">
+                    El ejecutable está preparado con <code>UseWindowsService()</code>, por lo que puede ejecutarse
+                    como servicio controlado por Windows.
+                </div>
+
+                <h3>4.1. Instalación del servicio</h3>
+                <div class="small">
+                    1) Publicar el proyecto en una carpeta (por ejemplo <code>C:\RFID\ImpinjMiddleware\</code>).<br />
+                    2) Copiar <code>ImpinjMiddleware.exe</code>, <code>appsettings.json</code>, <code>wwwroot</code> y demás archivos a esa ruta.<br />
+                    3) Abrir <strong>PowerShell como administrador</strong> y ejecutar:
+                </div>
+                <pre>
+                    New-Service `
+                      -Name "ImpinjMiddleware" `
+                      -BinaryPathName "C:\RFID\ImpinjMiddleware\ImpinjMiddleware.exe" `
+                      -DisplayName "Impinj Middleware RFID" `
+                      -Description "Servicio que lee tags de lectores Impinj y almacena en SQL Server remoto" `
+                      -StartupType Automatic
+                </pre>
+
+                <h3>4.2. Inicio y parada</h3>
+                <pre>
+                    Start-Service -Name "ImpinjMiddleware"
+                    Stop-Service  -Name "ImpinjMiddleware"
+                    Restart-Service -Name "ImpinjMiddleware"
+                </pre>
+
+                <div class="small">
+                    Al ejecutarse como servicio:<br />
+                    - No depende de ninguna consola abierta.<br />
+                    - Se inicia automáticamente con Windows si el tipo es <code>Automatic</code>.<br />
+                    - El panel web sigue disponible en la URL configurada en <code>ApiUrl</code>.
+                </div>
+
+                <h2 style="margin-top: 18px;">5. Configuración principal</h2>
+                <div class="small">
+                    Toda la configuración se encuentra en <code>appsettings.json</code>.
+                </div>
+
+                <h3>5.1. Base de datos remota (SQL Server)</h3>
+                <div class="small">
+                    Ejemplo de cadena de conexión hacia un SQL remoto (puerto 1433 o el que tenga la instancia):
+                </div>
+
+                <pre>
+                    "ConnectionStrings": {
+                      "DefaultConnection": 
+                           "Server=192.168.1.67,1433;Database=TagsReadDB;
+                           User Id=itsrfiduser;Password=********;
+                           Encrypt=True;TrustServerCertificate=True;"
+                    }
+                </pre>
+
+                <div class="small">
+                    Recomendaciones:
+                    <ul>
+                        <li>Verificar conectividad (ping y telnet/PortQuery al puerto de SQL Server).</li>
+                        <li>Asegurarse de que el firewall permita el acceso desde el servidor donde corre el middleware.</li>
+                        <li>Usar credenciales con permisos mínimos necesarios.</li>
+                    </ul>
+                </div>
+
+                <h3>5.2. Lectores y parámetros</h3>
+                <pre>
+                    "ApiUrl": "http://0.0.0.0:5000",
+                    "MaxReaders": 5,
+
+                    "ApiSettings": {
+                      "Key": "Ingrese-aqui-tu-clave-super-secreta"
+                    },
+
+                    "ReaderIPs": [
+                      "169.254.55.7"
+                    ],
+
+                    "ReaderPollingInterval": 5000,
+                    "ReaderLivenessSeconds": 60
+                </pre>
+
+                <div class="small">
+                    <ul>
+                        <li><code>ApiUrl</code> – URL donde se expone la API HTTP.</li>
+                        <li><code>MaxReaders</code> – máximo número de lectores a inicializar.</li>
+                        <li><code>ApiSettings</code> - Clabe para proteger la API</li>
+                        <li><code>ReaderIPs</code> – lista de IPs de lectores Impinj Speedway.</li>
+                        <li><code>ReaderPollingInterval</code> – intervalo (ms) entre llamadas.</li>
+                        <li><code>ReaderLivenessSeconds</code> – tiempo máximo sin lecturas para considerar “inactivo”.</li>
+                    </ul>
+                </div>
+
+                <h3>5.3. Logging (Serilog)</h3>
+                <pre>
+                    "Serilog": {
+                      "MinimumLevel": "Information",
+                      "WriteToConsole": true,
+                      "WriteToFile": true,
+                      "WriteToEventLog": false
+                    }
+                </pre>
+
+                <div class="small">
+                    El nivel se puede cambiar en tiempo de ejecución via API o desde este panel (sección 3).
+                </div>
+
+                <h2 style="margin-top: 18px;">6. Endpoints de la API</h2>
+                <ul class="small">
+                    <li><code>GET /</code> – Panel HTML (este dashboard).</li>
+                    <li><code>GET /api/info</code> – Info básica de la app.</li>
+                    <li><code>GET /api/health</code> – Health check simple.</li>
+                    <li><code>GET /api/readers</code> – Estado de lectores.</li>
+                    <li><code>GET /api/tags</code> – Lecturas con filtros opcionales.</li>
+                    <li><code>GET /api/tags/{tag}</code> – Historial de un EPC específico.</li>
+                    <li><code>GET /api/logs?lines=N</code> – Últimas N líneas del log.</li>
+                    <li><code>GET /api/logging/level</code> – Nivel actual de log.</li>
+                    <li><code>POST /api/logging/level/{level}</code> – Cambiar nivel de log.</li>
+                </ul>
+
+                <div class="small">
+                    Este HTML muestra estado en tiempo real, describe configuración y documenta los endpoints.
+                    <a href="/live.html"> Ver lecturas </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let apiKey = "";
+        async function initApp() {
+            try {
+                //se le pide la clave al objeto appsettings.json
+                const res = await fetch('/api/config');
+                if (!res.ok) throw new Error("No fue posible cargar la configuración");
+
+                const data = await res.json();
+                apiKey = data.apikey;
+                console.log("Configuracion correcta");
+
+                //inicializamos las funciones
+                loadStatus();
+                loadLogs();
+                refreshLogLevelLabel();
+                setInterval(loadStatus, 5000);
+                setInterval(loadLogs, 5000);
+                setInterval(refreshLogLevelLabel, 10000);
+
+            } catch (e) {
+                console.log("error inesperado: " + e)
+                document.body.innerHTML = "<h1 style='color:red; padding:20px; text-align: center;'>Error fatal: No se pudo conectar con el servicio para obtener autorización.</h1 > ";
+            }
+        }
+
+        async function loadStatus() {
+            const container = document.getElementById('readers-container');
+
+            try {
+                const res = await fetch('/api/readers',
+                    {
+                        headers: {
+                            'X-API-KEY': apiKey
+                        }
+                    });
+                const data = await res.json();
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    container.textContent = 'No hay lectores configurados o no se recibió información.';
+                    return;
+                }
+
+                container.innerHTML = '';
+
+                for (const r of data) {
+                    const card = document.createElement('div');
+                    card.className = 'reader-card';
+
+                    const ipLine = document.createElement('div');
+                    const ipLabel = document.createElement('strong');
+                    ipLabel.textContent = 'IP: ';
+                    const ipValue = document.createElement('span');
+                    ipValue.textContent = r.ip ?? '(sin IP)';
+                    ipLine.appendChild(ipLabel);
+                    ipLine.appendChild(ipValue);
+
+                    const statusLine = document.createElement('div');
+                    const statusLabel = document.createElement('strong');
+                    statusLabel.textContent = 'Estado: ';
+                    const statusValue = document.createElement('span');
+
+                    const isConnected = !!r.isConnected;
+                    statusValue.textContent = isConnected ? 'Conectado' : 'Desconectado';
+                    statusValue.className = isConnected ? 'ok' : 'error';
+
+                    statusLine.appendChild(statusLabel);
+                    statusLine.appendChild(statusValue);
+
+                    const lastLine = document.createElement('div');
+                    lastLine.className = 'small';
+                    lastLine.textContent = 'Última lectura: ' + (r.lastRead ?? 'Sin lecturas aún');
+
+                    card.appendChild(ipLine);
+                    card.appendChild(statusLine);
+                    card.appendChild(lastLine);
+
+                    container.appendChild(card);
+                }
+            } catch (e) {
+                container.textContent = 'Error al consultar /api/readers: ' + e;
+            }
+        }
+
+        async function loadLogs() {
+            const box = document.getElementById('logs-box');
+            if (!box) return;
+
+            try {
+                const res = await fetch('/api/logs?lines=200',
+                    {
+                        headers: {
+                            'X-API-KEY': apiKey
+                        }
+                    });
+                const text = await res.text();
+                box.textContent = text || 'Sin logs por el momento.';
+            } catch (e) {
+                box.textContent = 'Error al consultar /api/logs: ' + e;
+            }
+        }
+
+        async function refreshLogLevelLabel() {
+            const msg = document.getElementById('log-level-msg');
+            try {
+                const res = await fetch('/api/logging/level',
+                    {
+                        headers: {
+                            'X-API-KEY': apiKey
+                        }
+                    });
+                const data = await res.json();
+                msg.textContent = 'Nivel actual: ' + (data.level || 'Information');
+            } catch {
+                msg.textContent = 'No se pudo obtener el nivel actual.';
+            }
+        }
+
+        async function changeLogLevel() {
+            const sel = document.getElementById('log-level-select');
+            const msg = document.getElementById('log-level-msg');
+            const level = sel.value;
+
+            try {
+
+                const res = await fetch(`/api/logging/level/${level}`, {
+                    method: 'POST',
+                    headers: {
+                        'X-API-KEY': apiKey
+                    }
+                });
+
+
+                const data = await res.json();
+                msg.textContent = `Nivel cambiado a: ${data.level}`;
+            } catch (e) {
+                msg.textContent = 'Error al cambiar nivel: ' + e;
+            }
+        }
+
+        // Inicializar
+        initApp();
+    </script>
 </body>
 </html>

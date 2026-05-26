@@ -1,0 +1,102 @@
+2026-01-19 11:55:15.544 -06:00 [ERR] Error al crear/verificar la base de datos y tablas
+Microsoft.Data.SqlClient.SqlException (0x80131904): Error relacionado con la red o específico de la instancia mientras se establecía una conexión con el servidor SQL Server. No se encontró el servidor o éste no estaba accesible. Compruebe que el nombre de la instancia es correcto y que SQL Server está configurado para admitir conexiones remotas. (provider: Proveedor de canalizaciones con nombre, error: 40 - No se pudo abrir una conexión con SQL Server)
+ ---> System.ComponentModel.Win32Exception (2): El sistema no puede encontrar el archivo especificado.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 taskCompletionSource, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open()
+   at ImpinjMiddleware.Database.DatabaseInitializer.EnsureDatabaseAndTables() in C:\Users\user\source\repos\middleWare\Database\DatabaseInitializer.cs:line 22
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:2,State:0,Class:20
+2026-01-19 11:55:15.653 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-19 11:55:15.664 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-19 11:55:16.532 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-19 11:55:17.319 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-19 11:55:17.354 -06:00 [INF] Cantidad de antenas cargadas desde JSON: 4
+2026-01-19 11:55:17.358 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-19 11:55:17.359 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-19 11:55:17.359 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-19 11:55:17.360 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-19 11:55:17.378 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.OctaneSdkException: InvalidSettings
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckResult(Result result)
+   at Impinj.OctaneSdk.SpeedwayReader.ApplySettings(Settings settings)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 118
+2026-01-19 11:55:17.399 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-01-19 11:55:17.400 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-01-19 11:55:17.400 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-19 11:55:17.402 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-19 11:55:38.444 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-19 11:55:38.447 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-19 11:55:38.448 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-19 11:55:38.449 -06:00 [ERR] Se intentaron iniciar 2 lectores pero NINGUNO se conectó.
+2026-01-19 11:58:59.808 -06:00 [ERR] Error al crear/verificar la base de datos y tablas
+Microsoft.Data.SqlClient.SqlException (0x80131904): Error relacionado con la red o específico de la instancia mientras se establecía una conexión con el servidor SQL Server. No se encontró el servidor o éste no estaba accesible. Compruebe que el nombre de la instancia es correcto y que SQL Server está configurado para admitir conexiones remotas. (provider: Proveedor de canalizaciones con nombre, error: 40 - No se pudo abrir una conexión con SQL Server)
+ ---> System.ComponentModel.Win32Exception (2): El sistema no puede encontrar el archivo especificado.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 taskCompletionSource, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open()
+   at ImpinjMiddleware.Database.DatabaseInitializer.EnsureDatabaseAndTables() in C:\Users\user\source\repos\middleWare\Database\DatabaseInitializer.cs:line 22
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:2,State:0,Class:20
+2026-01-19 11:58:59.878 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-19 11:58:59.888 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-19 11:58:59.930 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-19 11:59:00.678 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-19 11:59:00.718 -06:00 [INF] Cantidad de antenas cargadas desde JSON: 4
+2026-01-19 11:59:00.722 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-19 11:59:00.723 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-19 11:59:00.724 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-19 11:59:00.726 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-19 11:59:00.786 -06:00 [INF] Antena: 1 | Activa: true | Potencia: 30 Dbm | Sensibilidad: -70 Dbm
+2026-01-19 11:59:00.790 -06:00 [INF] Antena: 2 | Activa: true | Potencia: 25 Dbm | Sensibilidad: -70 Dbm
+2026-01-19 11:59:00.791 -06:00 [INF] Antena: 3 | Activa: true | Potencia: 20 Dbm | Sensibilidad: -70 Dbm
+2026-01-19 11:59:00.793 -06:00 [INF] Antena: 4 | Activa: true | Potencia: 10 Dbm | Sensibilidad: -70 Dbm
+2026-01-19 11:59:00.795 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-19 11:59:00.796 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-19 11:59:00.798 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-01-19 11:59:00.799 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-19 11:59:00.800 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-19 11:59:21.862 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-19 11:59:21.866 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-19 11:59:21.867 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-19 11:59:21.868 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.

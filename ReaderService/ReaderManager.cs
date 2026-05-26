@@ -1,6 +1,5 @@
 ﻿using ImpinjMiddleware.Config;
 using ImpinjMiddleware.ReaderService;
-using ImpinjMiddleware.Models;
 using Serilog;
 
 namespace ImpinjMiddleware.ReaderService
@@ -65,20 +64,16 @@ namespace ImpinjMiddleware.ReaderService
         }
 
         /// <summary>
-        /// De-dup por combinación de EPC y Lector.
+        /// De-dup global de EPC entre todos los lectores.
         /// </summary>
-        public static bool TryRegisterTag(string epc, string readerIp)
+        public static bool TryRegisterTag(string epc)
         {
             lock (_tagsLock)
             {
-                // Creamos una llave única que combine el Tag y la IP del Lector
-                // Ejemplo: "EPC123_192.168.1.100"
-                string compositeKey = $"{epc}_{readerIp}";
-
-                if (_seenTags.Contains(compositeKey))
+                if (_seenTags.Contains(epc))
                     return false;
 
-                _seenTags.Add(compositeKey);
+                _seenTags.Add(epc);
                 return true;
             }
         }
@@ -128,46 +123,9 @@ namespace ImpinjMiddleware.ReaderService
                     lastRead,
                     secondsSinceLastRead,
                     isAlive,
-                    status = statusText,
-                    antennas = r.GetAntennaStates()
+                    status = statusText
                 };
             }
-        }
-
-        /// <summary>
-        /// Busca un lector activo por IP para consultar o modificar sus antenas.
-        /// </summary>
-        public static ImpinjReaderWrapper? GetReader(string ip)
-        {
-            return _readers.FirstOrDefault(r =>
-                string.Equals(r.Ip, ip, StringComparison.OrdinalIgnoreCase));
-        }
-
-        /// <summary>
-        /// Devuelve la configuración actual de antenas del lector solicitado.
-        /// </summary>
-        public static IReadOnlyList<AntennaState>? GetAntennaStates(string ip)
-        {
-            return GetReader(ip)?.GetAntennaStates();
-        }
-
-        /// <summary>
-        /// Aplica cambios de una antena específica delegando la operación al wrapper del lector.
-        /// </summary>
-        public static (bool Success, string Message, IReadOnlyList<AntennaState>? Antennas) UpdateAntenna(
-            string ip,
-            int portNumber,
-            AntennaUpdateRequest request)
-        {
-            var reader = GetReader(ip);
-            if (reader == null)
-                return (false, $"No se encontró un lector con IP {ip}.", null);
-
-            return reader.UpdateAntennaConfig(
-                portNumber,
-                request.IsEnabled,
-                request.TxPowerInDbm,
-                request.RxSensitivityInDbm);
         }
 
         public static void DisconnectAll()

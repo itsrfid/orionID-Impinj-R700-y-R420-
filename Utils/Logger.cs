@@ -14,7 +14,6 @@ namespace ImpinjMiddleware.Utils
         public static void Init()
         {
             var levelString = AppSettings.SerilogMinimumLevel;
-
             if (!Enum.TryParse(levelString, true, out LogEventLevel initialLevel))
             {
                 initialLevel = LogEventLevel.Information;

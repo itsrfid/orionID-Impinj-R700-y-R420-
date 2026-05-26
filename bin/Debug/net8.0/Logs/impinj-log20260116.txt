@@ -1,0 +1,345 @@
+2026-01-16 09:22:27.590 -06:00 [ERR] Error al crear/verificar la base de datos y tablas
+Microsoft.Data.SqlClient.SqlException (0x80131904): Login failed for user 'itsrfiduser'.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, TaskCompletionSource`1 taskCompletionSource, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.TryGetConnection(DbConnection owningConnection, TaskCompletionSource`1 retry, DbConnectionOptions userOptions, DbConnectionInternal oldConnection, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionInternal.TryOpenConnectionInternal(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionClosed.TryOpenConnection(DbConnection outerConnection, DbConnectionFactory connectionFactory, TaskCompletionSource`1 retry, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.SqlConnection.TryOpen(TaskCompletionSource`1 retry, SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open(SqlConnectionOverrides overrides)
+   at Microsoft.Data.SqlClient.SqlConnection.Open()
+   at ImpinjMiddleware.Database.DatabaseInitializer.EnsureDatabaseAndTables() in C:\Users\user\source\repos\middleWare\Database\DatabaseInitializer.cs:line 22
+ClientConnectionId:f41ab072-038c-45eb-a148-8fe328e64e2f
+Error Number:18456,State:1,Class:14
+2026-01-16 09:22:27.720 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 09:22:27.761 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 09:22:28.655 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 09:22:28.993 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.ConnectException: The reader is already connected to another application
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 09:22:29.037 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-01-16 09:22:29.038 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-01-16 09:22:29.039 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 09:22:29.039 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 09:23:30.000 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 09:23:30.079 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 09:23:30.080 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 09:23:30.114 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 09:23:30.155 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 09:23:31.224 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 09:23:31.315 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-16 09:23:31.319 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-16 09:23:31.319 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-01-16 09:23:31.320 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 09:23:31.321 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 09:23:47.551 -06:00 [DBG] Tag AABB00006AA7FA0000000000 insertado desde el lector 169.254.55.7
+2026-01-16 09:23:52.379 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 09:23:52.395 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 09:23:52.396 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 09:23:52.397 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-01-16 09:24:12.463 -06:00 [DBG] Tag AABB00006AA7F80000000000 insertado desde el lector 169.254.55.7
+2026-01-16 09:24:42.455 -06:00 [DBG] Tag AABB00006AA7F90000000000 insertado desde el lector 169.254.55.7
+2026-01-16 10:19:04.958 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 10:19:05.086 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 10:19:05.088 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 10:19:05.123 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 10:19:05.986 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 10:19:06.833 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 10:19:06.869 -06:00 [INF] Antenna1 | Enablefalse | PowerDbm30
+2026-01-16 10:19:06.873 -06:00 [INF] Antenna2 | Enablefalse | PowerDbm30
+2026-01-16 10:19:06.874 -06:00 [INF] Antenna3 | Enabletrue | PowerDbm20
+2026-01-16 10:19:06.875 -06:00 [INF] Antenna4 | Enablefalse | PowerDbm30
+2026-01-16 10:19:06.932 -06:00 [INF] APLICADO -> Antena 1 | Enable false | Power 30 dBm
+2026-01-16 10:19:06.933 -06:00 [INF] APLICADO -> Antena 2 | Enable false | Power 30 dBm
+2026-01-16 10:19:06.934 -06:00 [INF] APLICADO -> Antena 3 | Enable true | Power 20 dBm
+2026-01-16 10:19:06.935 -06:00 [INF] APLICADO -> Antena 4 | Enable false | Power 30 dBm
+2026-01-16 10:19:06.936 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-16 10:19:06.937 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-16 10:19:06.938 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-01-16 10:19:06.939 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 10:19:06.939 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 10:19:28.008 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 10:19:28.098 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 10:19:28.099 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 10:19:28.101 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-01-16 10:19:58.145 -06:00 [DBG] Tag AABB00006AA7F90000000000 insertado desde el lector 169.254.55.7
+2026-01-16 10:43:07.590 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 10:43:07.736 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 10:43:07.738 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 10:43:07.773 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 10:43:07.815 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 10:43:08.577 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 10:43:08.667 -06:00 [INF] APLICADO -> Antena 1 | Enable false | Power 30 dBm
+2026-01-16 10:43:08.671 -06:00 [INF] APLICADO -> Antena 2 | Enable false | Power 30 dBm
+2026-01-16 10:43:08.672 -06:00 [INF] APLICADO -> Antena 3 | Enable true | Power 30 dBm
+2026-01-16 10:43:08.673 -06:00 [INF] APLICADO -> Antena 4 | Enable false | Power 30 dBm
+2026-01-16 10:43:08.675 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-16 10:43:08.676 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-16 10:43:08.677 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-01-16 10:43:08.678 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 10:43:08.678 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 10:43:29.712 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 10:43:29.736 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 10:43:29.736 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 10:43:29.737 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-01-16 10:43:59.836 -06:00 [DBG] Tag AABB00006AA7F80000000000 insertado desde el lector 169.254.55.7
+2026-01-16 11:09:34.294 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 11:09:34.511 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 11:09:34.513 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 11:09:34.558 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 11:09:34.610 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 11:09:35.400 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 11:09:35.526 -06:00 [INF] APLICADO -> Antena 1 | Enable false | Power 30 dBm
+2026-01-16 11:09:35.530 -06:00 [INF] APLICADO -> Antena 2 | Enable false | Power 30 dBm
+2026-01-16 11:09:35.532 -06:00 [INF] APLICADO -> Antena 3 | Enable true | Power 30 dBm
+2026-01-16 11:09:35.534 -06:00 [INF] APLICADO -> Antena 4 | Enable false | Power 30 dBm
+2026-01-16 11:09:35.536 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-16 11:09:35.537 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-16 11:09:35.538 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-01-16 11:09:35.539 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 11:09:35.540 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 11:10:04.768 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 11:10:04.850 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 11:10:04.851 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 11:10:04.885 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 11:10:04.934 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 11:10:05.731 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 11:10:05.800 -06:00 [INF] APLICADO -> Antena 1 | Enable false | Power 30 dBm
+2026-01-16 11:10:05.803 -06:00 [INF] APLICADO -> Antena 2 | Enable false | Power 30 dBm
+2026-01-16 11:10:05.804 -06:00 [INF] APLICADO -> Antena 3 | Enable true | Power 30 dBm
+2026-01-16 11:10:05.805 -06:00 [INF] APLICADO -> Antena 4 | Enable false | Power 30 dBm
+2026-01-16 11:10:05.807 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-16 11:10:05.808 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-16 11:10:05.808 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-01-16 11:10:05.809 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 11:10:05.810 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 11:10:26.878 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 11:10:26.931 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 11:10:26.932 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 11:10:26.933 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-01-16 15:59:23.246 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 15:59:23.368 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 15:59:23.370 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 15:59:23.463 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 15:59:23.535 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 15:59:24.185 -06:00 [ERR] Hosting failed to start
+System.IO.IOException: Failed to bind to address http://0.0.0.0:5000: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Solo se permite un uso de cada dirección de socket (protocolo/dirección de red/puerto)
+ ---> System.Net.Sockets.SocketException (10048): Solo se permite un uso de cada dirección de socket (protocolo/dirección de red/puerto)
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.ListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+2026-01-16 15:59:24.257 -06:00 [FTL] Middleware falló al iniciar
+System.IO.IOException: Failed to bind to address http://0.0.0.0:5000: address already in use.
+ ---> Microsoft.AspNetCore.Connections.AddressInUseException: Solo se permite un uso de cada dirección de socket (protocolo/dirección de red/puerto)
+ ---> System.Net.Sockets.SocketException (10048): Solo se permite un uso de cada dirección de socket (protocolo/dirección de red/puerto)
+   at System.Net.Sockets.Socket.UpdateStatusAfterSocketErrorAndThrowException(SocketError error, Boolean disconnectOnFailure, String callerName)
+   at System.Net.Sockets.Socket.DoBind(EndPoint endPointSnapshot, SocketAddress socketAddress)
+   at System.Net.Sockets.Socket.Bind(EndPoint localEP)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportOptions.CreateDefaultBoundListenSocket(EndPoint endpoint)
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketConnectionListener.Bind()
+   at Microsoft.AspNetCore.Server.Kestrel.Transport.Sockets.SocketTransportFactory.BindAsync(EndPoint endpoint, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Infrastructure.TransportManager.BindAsync(EndPoint endPoint, ConnectionDelegate connectionDelegate, EndpointConfig endpointConfig, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.<>c__DisplayClass28_0`1.<<StartAsync>g__OnBind|0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindEndpointAsync(ListenOptions endpoint, AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.ListenOptions.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.AddressesStrategy.BindAsync(AddressBindContext context, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.AddressBinder.BindAsync(ListenOptions[] listenOptions, AddressBindContext context, Func`2 useHttps, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.BindAsync(CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerImpl.StartAsync[TContext](IHttpApplication`1 application, CancellationToken cancellationToken)
+   at Microsoft.AspNetCore.Hosting.GenericWebHostService.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>b__14_1(IHostedService service, CancellationToken token)
+   at Microsoft.Extensions.Hosting.Internal.Host.ForeachService[T](IEnumerable`1 services, CancellationToken token, Boolean concurrent, Boolean abortOnFirstException, List`1 exceptions, Func`3 operation)
+   at Microsoft.Extensions.Hosting.Internal.Host.<StartAsync>g__LogAndRethrow|14_3(<>c__DisplayClass14_0&)
+   at Microsoft.Extensions.Hosting.Internal.Host.StartAsync(CancellationToken cancellationToken)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.RunAsync(IHost host, CancellationToken token)
+   at Microsoft.Extensions.Hosting.HostingAbstractionsHostExtensions.Run(IHost host)
+   at Program.<Main>$(String[] args) in C:\Users\user\source\repos\middleWare\Program.cs:line 44
+2026-01-16 16:00:02.335 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 16:00:02.414 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 16:00:02.416 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 16:00:02.452 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 16:00:02.489 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 16:00:03.298 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 16:00:03.346 -06:00 [WRN] No hay antenas configuradas en appsettings.json
+2026-01-16 16:00:03.451 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.OctaneSdkException: ResponseStatusUnsuccessful
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckResult(Result result)
+   at Impinj.OctaneSdk.SpeedwayReader.ApplySettings(Settings settings)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 117
+2026-01-16 16:00:03.487 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-01-16 16:00:03.489 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-01-16 16:00:03.489 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 16:00:03.490 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 16:00:24.548 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 16:00:24.550 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 16:00:24.551 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 16:00:24.552 -06:00 [ERR] Se intentaron iniciar 2 lectores pero NINGUNO se conectó.
+2026-01-16 16:08:11.212 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 16:08:11.308 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 16:08:11.310 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 16:08:11.358 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 16:08:11.404 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 16:08:12.194 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 16:08:12.243 -06:00 [INF] Cantidad de antenas cargadas desde JSON: 0
+2026-01-16 16:08:12.245 -06:00 [WRN] No hay antenas configuradas en appsettings.json
+2026-01-16 16:08:12.347 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.OctaneSdkException: ResponseStatusUnsuccessful
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckResult(Result result)
+   at Impinj.OctaneSdk.SpeedwayReader.ApplySettings(Settings settings)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 118
+2026-01-16 16:08:12.372 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-01-16 16:08:12.373 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-01-16 16:08:12.373 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 16:08:12.374 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 16:08:33.438 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 16:08:33.440 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 16:08:33.440 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 16:08:33.441 -06:00 [ERR] Se intentaron iniciar 2 lectores pero NINGUNO se conectó.
+2026-01-16 16:11:26.707 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 16:11:26.789 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 16:11:26.790 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 16:11:26.798 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 16:11:26.836 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 16:11:27.621 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 16:11:27.661 -06:00 [INF] Cantidad de antenas cargadas desde JSON: 0
+2026-01-16 16:11:27.664 -06:00 [WRN] No hay antenas configuradas en appsettings.json
+2026-01-16 16:11:27.766 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.OctaneSdkException: ResponseStatusUnsuccessful
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckResult(Result result)
+   at Impinj.OctaneSdk.SpeedwayReader.ApplySettings(Settings settings)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 118
+2026-01-16 16:11:27.790 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-01-16 16:11:27.791 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-01-16 16:11:27.792 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 16:11:27.792 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 16:11:48.866 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 16:11:48.868 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 16:11:48.869 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 16:11:48.870 -06:00 [ERR] Se intentaron iniciar 2 lectores pero NINGUNO se conectó.
+2026-01-16 16:15:40.224 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 16:15:40.301 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 16:15:40.302 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 16:15:40.308 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 16:15:40.350 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 16:15:41.093 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 16:15:41.131 -06:00 [INF] Cantidad de antenas cargadas desde JSON: 4
+2026-01-16 16:15:41.135 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-16 16:15:41.136 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-16 16:15:41.136 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-16 16:15:41.137 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-16 16:15:41.156 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 169.254.55.7
+Impinj.OctaneSdk.OctaneSdkException: InvalidSettings
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckResult(Result result)
+   at Impinj.OctaneSdk.SpeedwayReader.ApplySettings(Settings settings)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 118
+2026-01-16 16:15:41.172 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 169.254.55.7.
+2026-01-16 16:15:41.173 -06:00 [WRN] No se pudo conectar al lector con ip: 169.254.55.7
+2026-01-16 16:15:41.174 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 16:15:41.175 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 16:16:02.213 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 16:16:02.215 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 16:16:02.216 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 16:16:02.217 -06:00 [ERR] Se intentaron iniciar 2 lectores pero NINGUNO se conectó.
+2026-01-16 16:19:37.381 -06:00 [INF] La base de datos TagsReadDB ya existe, no se crea de nuevo.
+2026-01-16 16:19:37.461 -06:00 [INF] Tabla RfidReads verificada en la base de datos existente TagsReadDB.
+2026-01-16 16:19:37.462 -06:00 [INF] Iniciando Impinj Middleware
+2026-01-16 16:19:37.469 -06:00 [INF] Intentando conectar al lector con 169.254.55.7...
+2026-01-16 16:19:37.505 -06:00 [INF] Intentando conectar con el lector 169.254.55.7
+2026-01-16 16:19:38.276 -06:00 [INF] Evento Connected recibido para el lector 169.254.55.7
+2026-01-16 16:19:38.313 -06:00 [INF] Cantidad de antenas cargadas desde JSON: 4
+2026-01-16 16:19:38.316 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-16 16:19:38.317 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-16 16:19:38.317 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-16 16:19:38.318 -06:00 [INF] Se ha aplicado la configuracion
+2026-01-16 16:19:38.375 -06:00 [INF] Antena: 1 | Activa: true | Potencia: 30 Dbm | Sensibilidad: -30 Dbm
+2026-01-16 16:19:38.377 -06:00 [INF] Antena: 2 | Activa: true | Potencia: 25 Dbm | Sensibilidad: -30 Dbm
+2026-01-16 16:19:38.379 -06:00 [INF] Antena: 3 | Activa: true | Potencia: 20 Dbm | Sensibilidad: -30 Dbm
+2026-01-16 16:19:38.380 -06:00 [INF] Antena: 4 | Activa: true | Potencia: 10 Dbm | Sensibilidad: -30 Dbm
+2026-01-16 16:19:38.382 -06:00 [INF] Polling de tags iniciado para el lector 169.254.55.7 (intervalo: 5000 ms)
+2026-01-16 16:19:38.383 -06:00 [INF] Lector 169.254.55.7 conectado y configurado correctamente.
+2026-01-16 16:19:38.384 -06:00 [INF] Lector 169.254.55.7 Conectado existosamente.
+2026-01-16 16:19:38.385 -06:00 [INF] Intentando conectar al lector con 192.1.60.1...
+2026-01-16 16:19:38.386 -06:00 [INF] Intentando conectar con el lector 192.1.60.1
+2026-01-16 16:19:59.456 -06:00 [ERR] Error de Octane SDK al conectar/configurar lector 192.1.60.1
+Impinj.OctaneSdk.ConnectException: The reader is not on the network (bad address or name?)
+   at Impinj.OctaneSdk.Internals.ExceptionHelper.CheckConnectResult(Result result, ApplicationConnectionState state)
+   at Impinj.OctaneSdk.SpeedwayReader.Connect(String readerName)
+   at ImpinjMiddleware.ReaderService.ImpinjReaderWrapper.ConnectInternal() in C:\Users\user\source\repos\middleWare\ReaderService\ImpinjReaderWrapper.cs:line 78
+2026-01-16 16:19:59.481 -06:00 [ERR] No se pudo establecer conexión inicial con el lector 192.1.60.1.
+2026-01-16 16:19:59.481 -06:00 [WRN] No se pudo conectar al lector con ip: 192.1.60.1
+2026-01-16 16:19:59.482 -06:00 [INF] Resumen de inicio: 1 de 2 lectores iniciados correctamente.
+2026-01-16 16:23:29.594 -06:00 [DBG] Tag AABB00006AA7FA0000000000 insertado desde el lector 169.254.55.7
+2026-01-16 16:24:24.575 -06:00 [DBG] Tag AABB00006AA7F90000000000 insertado desde el lector 169.254.55.7
