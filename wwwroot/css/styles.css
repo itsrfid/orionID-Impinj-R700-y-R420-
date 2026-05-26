@@ -12,8 +12,7 @@ code {
 }
 
 footer.footer {
-    background-color: rgba(34, 46, 60, 0.1);
-    backdrop-filter: blur(8px);
+    background: #222e3c;
     direction: ltr;
     padding: 1rem .875rem;
     color: #f2f2f2;
@@ -27,6 +26,10 @@ footer.footer {
 .content {
     padding-top: 0; /* elimina el padding de arriba */
     padding-bottom: 60px;
+}
+
+.navbar {
+    background-color: #222e3c; /* gris azulado */
 }
 
 .text-white{
@@ -253,37 +256,23 @@ html {
 
 /* Estilo para el elemento cuando es el objetivo del ancla */
 :target {
-    position: relative; /* Necesario para que la luz se posicione respecto a este texto */
+    background: linear-gradient(90deg, #64E4EF 0%, #64E4EF4D 100%);
     padding: 10px 20px;
-    border-left: 2px solid #00f0ff;
+    border-radius: 4px;
+    border-left: 6px solid #64E4EF;
     transition: all 0.4s ease-in-out;
     display: inline-block;
     scroll-margin-top: 100px;
+    color: #000000;
+    animation: iluminar 1s forwards;
 }
 
-    :target::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        /* El truco del difuminado: un degradado que va del cyan con opacidad a transparente */
-        background: linear-gradient(to right, rgba(0, 240, 255, 0.25), rgba(0, 240, 255, 0));
-        border-radius: 0 4px 4px 0;
-        width: 0;
-        animation: iluminarDerecha 0.6s ease-out forwards;
-    }
-
-@keyframes iluminarDerecha {
-    to {
-        width: 100%; /* Se expande hasta cubrir todo el fondo del texto */
-    }
-}
-
+/* Animación para que el brillo desaparezca gradualmente */
 @keyframes iluminar {
     0% {
         box-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
     }
+
     100% {
         box-shadow: 0 0 0 rgba(255, 193, 7, 0);
     }
@@ -294,7 +283,6 @@ html {
     scroll-margin-top: 100px;
 }
 
-/*Footer*/
 .footer.bg-bluedark {
     position: fixed;
     bottom: 0;
@@ -303,104 +291,36 @@ html {
     padding: 10px 0;
 }
 
-.link-section {
-    text-decoration: none;
-    color: #ffffff; 
-    position: relative; /* Obligatorio para que la pestaña se alinee con el texto */
-    padding: 8px 16px; /* Espaciado interno para darle forma de pestaña */
-    display: inline-block;
-    z-index: 1; /* Asegura que el texto quede por encima del fondo */
-    transition: color 0.3s ease;
-}
-
-    /* Este es el fondo que se convertirá en la pestaña */
-    .link-section::before {
-        content: '';
-        position: absolute;
-        bottom: 0; /* Se abre desde abajo hacia arriba */
-        left: 0;
-        width: 100%;
-        height: 0%; /* Empieza con altura cero (oculto) */
-        background-color: rgba(0, 240, 255, 0.15); 
-        border-radius: 4px 4px 0 0; 
-        border-top: 2px solid #00f0ff; /* Línea brillante neón en el borde superior */
-        z-index: -1; /* Se dibuja detrás del texto */
-        transition: height 0.3s ease; /* Animación de apertura fluida */
-    }
-
-    /* Efecto al pasar el cursor */
-    .link-section:hover {
-        color: #00f0ff;
-        text-decoration: none;
-    }
-
-        .link-section:hover::before {
-            height: 100%; /* La pestaña se abre por completo cubriendo el enlace */
-        }
-
 /* Alerta error */
 .custom-alert {
     background-color: rgba(220, 53, 69, 0.6); /* rojo Bootstrap con transparencia */
-    color: #fff; 
-    max-width: 400px;
-    margin: 0 auto; 
+    color: #fff; /* texto blanco para contraste */
+    max-width: 400px; /* ancho máximo para que no ocupe toda la pantalla */
+    margin: 0 auto; /* centra horizontalmente */
 }
 
-/*check off-on antennas*/
-.antenna-config-panel .form-control{
-    background-color: #111827;
-    color: #f2f2f2;
-    border-color: #475569;
-}
-
-/* 1. Estado apagado (Por defecto): Fondo rojo, borde rojo y bolita blanca */
-.antenna-config-panel .form-check-input {
-    background-color: #ef4444; /* Rojo moderno (Tailwind-like) */
-    border-color: #ef4444;
-    opacity: 1;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3cpath d='M-1 -1 L1 1 M1 -1 L-1 1' fill='none' stroke='%23ef4444' stroke-width='0.6' stroke-linecap='round'/%3e%3c/svg%3e") !important;
-    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
-}
-    .antenna-config-panel .form-check-input:checked {
-        background-color: #10b981;
-        border-color: #10b981;
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3cpath d='M-1.5 0 L-0.5 1 L1.5 -1' fill='none' stroke='%2310b981' stroke-width='0.6' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e") !important;
-    }
-    .antenna-config-panel .form-check-input:focus {
-        border-color: #64E4EF;
-        box-shadow: 0 0 0 0.2rem rgba(100, 228, 239, 0.25);
-    }
-
-.antenna-save-message {
-    min-height: 20px;
-}
-
-/* Alerta info cambio config antennas */
 #toast-container {
-    z-index: 2085;
+    z-index: 1085;
     top: 1.5rem !important;
-    position: fixed;
 }
 
 .toast-solid-custom {
-    background-color: rgba(34, 46, 60, 0.1);
-    backdrop-filter: blur(8px);
+    background: #1f2937;
     color: #f3f4f6;
-    border: 1px solid #00f0ff;
+    border: 2px solid #4b5563;
     border-radius: 14px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 25px rgba(0, 240, 255, 0.45);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     min-width: 360px;
     backdrop-filter: blur(8px);
-    text-align: center;
 }
 
-    .toast-solid-custom .toast-body {
-        padding: 0.9rem 1rem;
-    }
+.toast-solid-custom .toast-body {
+    padding: 0.9rem 1rem;
+}
 
 .toast-solid-icon {
-    color: #00f0ff;
-    font-size: 1.5rem;
+    color: #38bdf8;
+    font-size: 1rem;
     line-height: 1;
 }
 
@@ -408,38 +328,43 @@ html {
     filter: invert(1) grayscale(100%) brightness(200%);
 }
 
-/* Navbar */
-.navbar {
-    background-color: #222e3c; /* gris azulado original arriba */
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1085;
-    /* Esto hace que el cambio de color sea suave y fluido */
-    transition: background-color 0.3s ease;
+.antenna-config-panel .form-control,
+.antenna-config-panel .form-check-input {
+    background-color: #111827;
+    color: #f2f2f2;
+    border-color: #475569;
 }
 
-    /* Esta clase se activará automáticamente con el JavaScript al bajar */
-    .navbar.scrolled {
-        background-color: rgba(34, 46, 60, 0.1); 
-        backdrop-filter: blur(8px);
+    .antenna-config-panel .form-control:focus {
+        background-color: #0f172a;
+        color: #f8fafc;
+        border-color: #64E4EF;
+        box-shadow: 0 0 0 0.2rem rgba(255, 95, 31, 0.2);
     }
 
+.antenna-config-panel .form-label {
+    color: #cbd5e1;
+}
+
+.antenna-save-message {
+    min-height: 20px;
+}
+
+/* Logo navbar */
 .navbar-brand-orion {
-    /* Quitamos el fondo fijo de aquí para que herede la transparencia de la navbar */
+    background-color: #222e3c;
     display: flex;
     align-items: center;
     text-decoration: none;
 }
 
 .orion-logo-img {
-    height: 45px;
+    height: 45px; /* Ajusta este valor según tu preferencia */
     width: auto;
     display: block;
 }
-
 /*Card lectores*/
+
 #readers-container {
     display: flex;
     flex-wrap: wrap;

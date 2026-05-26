@@ -1,29 +1,28 @@
-﻿using Impinj.OctaneSdk;
+﻿using System;
+using System.Threading;
+using System.Threading.Tasks;
+using Impinj.OctaneSdk;
 using ImpinjMiddleware.Config;
 using ImpinjMiddleware.Database;
 using ImpinjMiddleware.Models;
 using ImpinjMiddleware.ReaderService; // ReaderManager.TryRegisterTag
 using Serilog;
-using System;
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace ImpinjMiddleware.ReaderService
 {
     /// <summary>
     /// Wrapper para SpeedwayReader, con:
-    /// - Polling con QueryTags()
+    /// - Polling con QueryTags(1)
     /// - De-dup global de EPC entre lectores
     /// - Reconexión automática
     /// </summary>
     public class ImpinjReaderWrapper
     {
         private const double MaxTxPowerInDbm = 32.5;
-        private const double DefaultRxSensitivityInDbm = -80;
+        private const int DefaultRxSensitivityInDbm = -80;
         private const int DefaultTxPowerInDbm = 30;
 
-        private readonly ImpinjReader _reader;
+        private readonly SpeedwayReader _reader;
         private readonly object _readerSync = new();
         private bool _stopping;
         private bool _isReconnecting;
@@ -34,7 +33,7 @@ namespace ImpinjMiddleware.ReaderService
 
         public ImpinjReaderWrapper(string ip)
         {
-            _reader = new ImpinjReader();
+            _reader = new SpeedwayReader();
             Ip = ip;
         }
 
@@ -58,7 +57,7 @@ namespace ImpinjMiddleware.ReaderService
         /// Conecta y configura el lector:
         /// - Conecta a la IP
         /// - Aplica Settings básicos de reporte
-        /// - Inicia lectura continua y polling con QueryTags()
+        /// - Inicia Polling con QueryTags(1)
         /// </summary>
         private bool ConnectInternal()
         {
@@ -73,22 +72,24 @@ namespace ImpinjMiddleware.ReaderService
                         _isConnected = false;
                     }
 
-                    // En SDK 5.2 seguimos usando conexión síncrona,
-                    // así que solo necesitamos escuchar pérdida de conexión.
-                    _reader.ConnectionLost -= OnDisconnected;
-                    _reader.ConnectionLost += OnDisconnected;
-                    _reader.TagsReported -= OnTagsReported;
-                    _reader.TagsReported += OnTagsReported;
+                    // Logging interno del SDK (nivel Error)
+                    _reader.LogLevel = Impinj.OctaneSdk.LogLevel.Error;
+
+                    // Eventos de conexión
+                    _reader.Connected -= OnConnected;
+                    _reader.Disconnected -= OnDisconnected;
+                    _reader.Connected += OnConnected;
+                    _reader.Disconnected += OnDisconnected;
 
                     // Conexión
                     _reader.Connect(Ip);
                     _isConnected = true;
 
-                    _reader.ApplyDefaultSettings();
+                    // Limpia settings anteriores
+                    _reader.ClearSettings();
 
-                    // En lectores legacy como R420 conviene partir de la configuración
-                    // actual del equipo para no introducir parámetros custom que su firmware no soporte.
-                    Settings settings = _reader.QuerySettings();
+                    // QueryFactorySettings es la API del SDK
+                    Settings settings = _reader.QueryFactorySettings();
 
                     // Config de reporte
                     settings.Report.Mode = ReportMode.WaitForQuery;
@@ -97,9 +98,8 @@ namespace ImpinjMiddleware.ReaderService
 
                     EnsureAntennaPorts(settings);
                     ApplyConfiguredAntennaDefaults(settings);
-                    _reader.ApplySettingsWithoutFactoryReset(settings);
+                    _reader.ApplySettings(settings);
                     RefreshAntennaCache(settings);
-                    _reader.Start();
                 }
 
                 // Arrancamos Polling con QueryTags
@@ -123,7 +123,7 @@ namespace ImpinjMiddleware.ReaderService
         }
 
         /// <summary>
-        /// Arranca el Timer que solicita al lector los tags acumulados con QueryTags().
+        /// Arranca el Timer que hace Polling con QueryTags(1)
         /// </summary>
         private void StartPolling()
         {
@@ -143,8 +143,8 @@ namespace ImpinjMiddleware.ReaderService
         }
 
         /// <summary>
-        /// Método llamado por el Timer; solicita el buffer acumulado del lector con QueryTags().
-        /// Las lecturas se procesan de manera asíncrona en OnTagsReported.
+        /// Método llamado por el Timer; hace QueryTags(1)
+        /// y mete a BD sólo EPC nuevos (de-dup global).
         /// </summary>
         private void PollTags()
         {
@@ -159,34 +159,20 @@ namespace ImpinjMiddleware.ReaderService
                     return;
                 }
 
+                TagReport report;
                 lock (_readerSync)
                 {
-                    _reader.QueryTags();
+                    report = _reader.QueryTags(1);
                 }
-            }
-            catch (OctaneSdkException ex)
-            {
-                Log.Error(ex, "Error de Octane SDK leyendo tags desde el lector {Ip}", Ip);
-                HandleConnectionLost("OctaneSdkException en PollTags");
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "Error inesperado leyendo tags desde el lector {Ip}", Ip);
-                HandleConnectionLost("Exception general en PollTags");
-            }
-        }
 
-        private void OnTagsReported(ImpinjReader reader, TagReport report)
-        {
-            try
-            {
-                if (_stopping || !_isConnected || report?.Tags == null || report.Tags.Count == 0)
+                if (report == null || report.Tags == null || report.Tags.Count == 0)
                     return;
 
                 foreach (Tag tag in report.Tags)
                 {
-                    string epc = NormalizeEpc(tag.Epc);
+                    string epc = tag.Epc.ToString();
 
+                    // CAMBIO AQUÍ: Enviamos el EPC y la IP del lector actual
                     if (!ReaderManager.TryRegisterTag(epc, Ip))
                     {
                         Log.Debug("Tag {Epc} ignorado o ya registrado recientemente por el lector {Ip}", epc, Ip);
@@ -204,20 +190,42 @@ namespace ImpinjMiddleware.ReaderService
                     };
 
                     TagRepository.InsertTag(tagRead);
+                    
                 }
+            }
+            catch (OctaneSdkException ex)
+            {
+                Log.Error(ex, "Error de Octane SDK leyendo tags desde el lector {Ip}", Ip);
+                HandleConnectionLost("OctaneSdkException en PollTags");
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "Error inesperado procesando reporte de tags del lector {Ip}", Ip);
+                Log.Error(ex, "Error inesperado leyendo tags desde el lector {Ip}", Ip);
             }
         }
 
         /// <summary>
-        /// Obtiene un snapshot de las 4 antenas desde el cache local para exponerlo en la API y en el dashboard.
-        /// Evita consultar QuerySettings() en caliente mientras el lector está leyendo tags.
+        /// Obtiene un snapshot de las 4 antenas del lector para exponerlo en la API y en el dashboard.
         /// </summary>
         public IReadOnlyList<AntennaState> GetAntennaStates()
         {
+            try
+            {
+                if (_isConnected)
+                {
+                    lock (_readerSync)
+                    {
+                        var settings = _reader.QuerySettings();
+                        EnsureAntennaPorts(settings);
+                        RefreshAntennaCache(settings);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warning(ex, "No fue posible consultar la configuración de antenas del lector {Ip}", Ip);
+            }
+
             lock (_antennaCache)
             {
                 return _antennaCache
@@ -236,7 +244,7 @@ namespace ImpinjMiddleware.ReaderService
         /// <summary>
         /// Actualiza el estado, potencia y sensibilidad de una antena específica del lector actual.
         /// </summary>
-        public (bool Success, string Message, IReadOnlyList<AntennaState>? Antennas) UpdateAntennaConfig(
+        public (bool Success, string Message, IReadOnlyList<AntennaState>? Antennas) UpdateAntennaSettings(
             int portNumber,
             bool? isEnabled,
             double? txPowerInDbm,
@@ -249,7 +257,7 @@ namespace ImpinjMiddleware.ReaderService
                 return (false, $"El lector {Ip} no está conectado.", GetAntennaStates());
 
             if (txPowerInDbm.HasValue && (txPowerInDbm.Value < 0 || txPowerInDbm.Value > MaxTxPowerInDbm))
-                return (false, $"La potencia debe estar entre 10 y {MaxTxPowerInDbm} dBm.", GetAntennaStates());
+                return (false, $"La potencia debe estar entre 0 y {MaxTxPowerInDbm} dBm.", GetAntennaStates());
 
             try
             {
@@ -259,11 +267,11 @@ namespace ImpinjMiddleware.ReaderService
                     EnsureAntennaPorts(settings);
 
                     var antenna = settings.Antennas
-                        .Cast<AntennaConfig>()
+                        .Cast<AntennaSettings>()
                         .FirstOrDefault(a => a.PortNumber == portNumber);
                     if (antenna == null)
                     {
-                        antenna = new AntennaConfig { PortNumber = (ushort)portNumber };
+                        antenna = new AntennaSettings { PortNumber = portNumber };
                         settings.Antennas.Add(antenna);
                     }
 
@@ -314,26 +322,9 @@ namespace ImpinjMiddleware.ReaderService
                     PortNumber = port,
                     IsEnabled = false,
                     TxPowerInDbm = 0,
-                    RxSensitivityInDbm = (int)DefaultRxSensitivityInDbm
+                    RxSensitivityInDbm = DefaultRxSensitivityInDbm
                 })
                 .ToList();
-        }
-
-        /// <summary>
-        /// Normaliza el EPC para persistirlo de forma consistente en la base:
-        /// mayúsculas y sin espacios, evitando depender del formato visual de ToString().
-        /// </summary>
-        private static string NormalizeEpc(object? epc)
-        {
-            if (epc == null)
-                return string.Empty;
-
-            var rawValue = epc.ToString();
-
-            if (string.IsNullOrWhiteSpace(rawValue))
-                return string.Empty;
-
-            return string.Concat(rawValue.Where(c => !char.IsWhiteSpace(c))).ToUpperInvariant();
         }
 
         /// <summary>
@@ -343,12 +334,12 @@ namespace ImpinjMiddleware.ReaderService
         {
             for (var port = 1; port <= 4; port++)
             {
-                if (settings.Antennas.Cast<AntennaConfig>().Any(a => a.PortNumber == port))
+                if (settings.Antennas.Cast<AntennaSettings>().Any(a => a.PortNumber == port))
                     continue;
 
-                settings.Antennas.Add(new AntennaConfig
+                settings.Antennas.Add(new AntennaSettings
                 {
-                    PortNumber = (ushort)port,
+                    PortNumber = port,
                     IsEnabled = false,
                     TxPowerInDbm = 0,
                     RxSensitivityInDbm = DefaultRxSensitivityInDbm
@@ -369,12 +360,12 @@ namespace ImpinjMiddleware.ReaderService
             foreach (var configuredAntenna in configuredAntennas.Where(a => a.PortNumber >= 1 && a.PortNumber <= 4))
             {
                 var antenna = settings.Antennas
-                    .Cast<AntennaConfig>()
+                    .Cast<AntennaSettings>()
                     .FirstOrDefault(a => a.PortNumber == configuredAntenna.PortNumber);
 
                 if (antenna == null)
                 {
-                    antenna = new AntennaConfig { PortNumber = (ushort)configuredAntenna.PortNumber };
+                    antenna = new AntennaSettings { PortNumber = configuredAntenna.PortNumber };
                     settings.Antennas.Add(antenna);
                 }
 
@@ -410,7 +401,7 @@ namespace ImpinjMiddleware.ReaderService
                 foreach (var port in Enumerable.Range(1, 4))
                 {
                     var antenna = settings.Antennas
-                        .Cast<AntennaConfig>()
+                        .Cast<AntennaSettings>()
                         .FirstOrDefault(a => a.PortNumber == port);
 
                     Log.Debug(
@@ -426,21 +417,19 @@ namespace ImpinjMiddleware.ReaderService
                         PortNumber = port,
                         IsEnabled = antenna?.IsEnabled ?? false,
                         TxPowerInDbm = antenna?.TxPowerInDbm ?? DefaultTxPowerInDbm,
-                        RxSensitivityInDbm = (int)Math.Round(antenna?.RxSensitivityInDbm ?? DefaultRxSensitivityInDbm)
+                        RxSensitivityInDbm = antenna?.RxSensitivityInDbm ?? DefaultRxSensitivityInDbm
                     });
                 }
             }
         }
-        /// <summary>
-        /// Construye una lista de configuraciones de antenas por defecto a partir de la configuración actual del lector.
-        /// </summary>
+
         private static List<AntennaPortDefaults> BuildAntennaDefaults(Settings settings)
         {
             return Enumerable.Range(1, 4)
                 .Select(port =>
                 {
                     var antenna = settings.Antennas
-                        .Cast<AntennaConfig>()
+                        .Cast<AntennaSettings>()
                         .FirstOrDefault(a => a.PortNumber == port);
 
                     return new AntennaPortDefaults
@@ -448,19 +437,23 @@ namespace ImpinjMiddleware.ReaderService
                         PortNumber = port,
                         IsEnabled = antenna?.IsEnabled ?? false,
                         TxPowerInDbm = antenna?.TxPowerInDbm ?? DefaultTxPowerInDbm,
-                        RxSensitivityInDbm = (int)Math.Round(antenna?.RxSensitivityInDbm ?? DefaultRxSensitivityInDbm)
+                        RxSensitivityInDbm = antenna?.RxSensitivityInDbm ?? DefaultRxSensitivityInDbm
                     };
                 })
                 .ToList();
         }
 
-        private void OnDisconnected(ImpinjReader reader)
+        private void OnConnected(object? sender, ConnectionChangedEventArgs e)
+        {
+            _isConnected = true;
+            Log.Information("Evento Connected recibido para el lector {Ip}", Ip);
+        }
+
+        private void OnDisconnected(object? sender, ConnectionChangedEventArgs e)
         {
             _isConnected = false;
-            Log.Warning("Conexión perdida con el lector en la IP: {Ip}", Ip);
-
-            // Tu lógica de reconexión
-            HandleConnectionLost("Evento ConnectionLost");
+            Log.Warning("Evento Disconnected recibido para el lector {Ip}", Ip);
+            HandleConnectionLost("Evento Disconnected");
         }
 
         private void HandleConnectionLost(string reason)
@@ -546,12 +539,9 @@ namespace ImpinjMiddleware.ReaderService
                 {
                     if (_isConnected)
                     {
-                        try { _reader.Stop(); } catch { /* ignorar */ }
                         _reader.Disconnect();
                     }
 
-                    _reader.TagsReported -= OnTagsReported;
-                    _reader.ConnectionLost -= OnDisconnected;
                     _isConnected = false;
                 }
                 Log.Information("Desconectado del lector {Ip}", Ip);

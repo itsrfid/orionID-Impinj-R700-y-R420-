@@ -61,10 +61,10 @@ namespace ImpinjMiddleware.Database
                         BEGIN
                             CREATE TABLE lector (
                                 id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-                                RFID NVARCHAR(24) NOT NULL,
+                                RFID NVARCHAR(50) NOT NULL,
                                 date DATETIME NULL,
                                 antenna INT NULL,
-                                ip_lector NVARCHAR(39) NULL
+                                ip_lector NVARCHAR(50) NULL
                             )
                         END";
 

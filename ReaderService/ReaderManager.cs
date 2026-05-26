@@ -163,7 +163,7 @@ namespace ImpinjMiddleware.ReaderService
             if (reader == null)
                 return (false, $"No se encontró un lector con IP {ip}.", null);
 
-            return reader.UpdateAntennaConfig(
+            return reader.UpdateAntennaSettings(
                 portNumber,
                 request.IsEnabled,
                 request.TxPowerInDbm,
