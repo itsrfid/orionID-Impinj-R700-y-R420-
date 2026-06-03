@@ -19,10 +19,11 @@ namespace ImpinjMiddleware.ReaderService
     /// </summary>
     public class ImpinjReaderWrapper
     {
-        private const double MaxTxPowerInDbm = 32.5;
-        private const double DefaultRxSensitivityInDbm = -80;
-        private const int DefaultTxPowerInDbm = 30;
-
+        private const double MaxTxPowerInDbm = 33;
+        private const double DefaultTxPowerInDbm = 30;
+        private const int MaxRxSensitivityInDbm = -90;
+        private const int DefaultRxSensitivityInDbm = -80;
+       
         private readonly ImpinjReader _reader;
         private readonly object _readerSync = new();
         private bool _stopping;
@@ -73,8 +74,7 @@ namespace ImpinjMiddleware.ReaderService
                         _isConnected = false;
                     }
 
-                    // En SDK 5.2 seguimos usando conexión síncrona,
-                    // así que solo necesitamos escuchar pérdida de conexión.
+                    // Eventos de conexión
                     _reader.ConnectionLost -= OnDisconnected;
                     _reader.ConnectionLost += OnDisconnected;
                     _reader.TagsReported -= OnTagsReported;
@@ -248,8 +248,11 @@ namespace ImpinjMiddleware.ReaderService
             if (!_isConnected)
                 return (false, $"El lector {Ip} no está conectado.", GetAntennaStates());
 
-            if (txPowerInDbm.HasValue && (txPowerInDbm.Value < 0 || txPowerInDbm.Value > MaxTxPowerInDbm))
+            if (txPowerInDbm.HasValue && (txPowerInDbm.Value < 10.0 || txPowerInDbm.Value > MaxTxPowerInDbm))
                 return (false, $"La potencia debe estar entre 10 y {MaxTxPowerInDbm} dBm.", GetAntennaStates());
+
+            if (rxSensitivityInDbm.HasValue && (rxSensitivityInDbm.Value > -30 || rxSensitivityInDbm.Value < MaxRxSensitivityInDbm))
+                return (false, $"La sensibilidad debe estar entre -30 y {MaxRxSensitivityInDbm} dBm.", GetAntennaStates());
 
             try
             {
@@ -403,30 +406,36 @@ namespace ImpinjMiddleware.ReaderService
         /// </summary>
         private void RefreshAntennaCache(Settings settings)
         {
+            var configuredAntennas = AppSettings.GetAntennaDefaultsForReader(Ip);
+
             lock (_antennaCache)
             {
                 _antennaCache.Clear();
 
                 foreach (var port in Enumerable.Range(1, 4))
                 {
+                    // Buscamos la configuración que vino del appsettings para este puerto
+                    var configJson = configuredAntennas.FirstOrDefault(a => a.PortNumber == port);
+
+                    // Buscamos lo que realmente quedó en el objeto settings del lector
                     var antenna = settings.Antennas
                         .Cast<AntennaConfig>()
                         .FirstOrDefault(a => a.PortNumber == port);
 
-                    Log.Debug(
-                        "Lectura de settings del lector {Ip}, antena {Port}: Enabled={Enabled}, Tx={Tx}, Rx={Rx}",
-                        Ip,
-                        port,
-                        antenna?.IsEnabled,
-                        antenna?.TxPowerInDbm,
-                        antenna?.RxSensitivityInDbm);
-
                     _antennaCache.Add(new AntennaState
                     {
                         PortNumber = port,
-                        IsEnabled = antenna?.IsEnabled ?? false,
-                        TxPowerInDbm = antenna?.TxPowerInDbm ?? DefaultTxPowerInDbm,
-                        RxSensitivityInDbm = (int)Math.Round(antenna?.RxSensitivityInDbm ?? DefaultRxSensitivityInDbm)
+                        // Si está en el JSON usamos ese estado, si no, lo que diga el lector u opcionalmente false
+                        IsEnabled = configJson?.IsEnabled ?? antenna?.IsEnabled ?? false,
+
+                        // Si la antena está habilitada, mostramos su potencia real. Si está apagada, mostramos 0 o su valor del JSON.
+                        TxPowerInDbm = (configJson?.IsEnabled == true)
+                            ? (antenna?.TxPowerInDbm ?? configJson.TxPowerInDbm)
+                            : (configJson?.TxPowerInDbm ?? 0.0),
+
+                        RxSensitivityInDbm = (configJson?.IsEnabled == true)
+                            ? (int)Math.Round(antenna?.RxSensitivityInDbm ?? configJson.RxSensitivityInDbm)
+                            : (configJson?.RxSensitivityInDbm ?? -80)
                     });
                 }
             }
@@ -453,6 +462,7 @@ namespace ImpinjMiddleware.ReaderService
                 })
                 .ToList();
         }
+
 
         private void OnDisconnected(ImpinjReader reader)
         {

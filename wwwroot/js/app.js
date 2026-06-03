@@ -3,10 +3,10 @@ let apiKey = "";
 const DEFAULT_RX_SENSITIVITY_IN_DBM = -80;
 const DEFAULT_TX_POWER_IN_DBM = 30;
 // Amplia el rango para respetar sensibilidades configuradas desde appsettings.json.
-const MIN_RX_SENSITIVITY_IN_DBM = -80;
+const MIN_RX_SENSITIVITY_IN_DBM = -90;
 const MAX_RX_SENSITIVITY_IN_DBM = -30;
 const MIN_TX_POWER_IN_DBM = 10;
-const MAX_TX_POWER_IN_DBM = 32.5;
+const MAX_TX_POWER_IN_DBM = 33;
 const TX_POWER_STEP_IN_DBM = 0.25;
 
 // Inicializa el dashboard y arranca los refrescos periódicos.

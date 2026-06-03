@@ -164,7 +164,8 @@ namespace ImpinjMiddleware.Config
 
                 Configuration.Reload();
 
-                Log.Information("Se persistió la configuración de antenas del lector {Ip} en {Path}", ip, settingsPath);
+                Log.Information("Se persistió la configuración de antenas del lector {Ip}", ip);
+                //Log.Information("Se persistió la configuración de antenas del lector {Ip} en {Path}", ip, settingsPath);
             }
         }
 
