@@ -13,7 +13,7 @@ DatabaseInitializer.EnsureDatabaseAndTables();
 
 try
 {
-    Log.Information("Iniciando Impinj Middleware");
+    Log.Information("Iniciando Middleware OrionID");
 
     // Arrancar lectores en segundo plano
     _ = System.Threading.Tasks.Task.Run(() => ReaderManager.StartAllReaders());
@@ -45,7 +45,7 @@ try
 }
 catch (Exception ex)
 {
-    Log.Fatal(ex, "Middleware falló al iniciar");
+    Log.Fatal(ex, "Middleware OrionID falló al iniciar");
 }
 finally
 {

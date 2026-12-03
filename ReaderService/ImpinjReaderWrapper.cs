@@ -20,7 +20,7 @@ namespace ImpinjMiddleware.ReaderService
     public class ImpinjReaderWrapper
     {
         private const double MaxTxPowerInDbm = 33;
-        private const double DefaultTxPowerInDbm = 30;
+        private const double DefaultTxPowerInDbm = 30.0;
         private const int MaxRxSensitivityInDbm = -90;
         private const int DefaultRxSensitivityInDbm = -80;
        
@@ -32,6 +32,7 @@ namespace ImpinjMiddleware.ReaderService
         private readonly List<AntennaState> _antennaCache = CreateDefaultAntennaCache();
         private bool _isConnected;
         private Timer? _pollTimer;
+        private bool _isPollingActive;
 
         public ImpinjReaderWrapper(string ip)
         {
@@ -41,7 +42,9 @@ namespace ImpinjMiddleware.ReaderService
 
         public string Ip { get; }
         public bool IsConnected => _isConnected;
+        public bool IsReconnecting => _isReconnecting;
         public DateTime? LastRead { get; private set; }
+
 
         public void Connect()
         {
@@ -52,6 +55,9 @@ namespace ImpinjMiddleware.ReaderService
             if (!ConnectInternal())
             {
                 Log.Error("No se pudo establecer conexión inicial con el lector {Ip}.", Ip);
+
+                // DISPARADOR: Si la conexión inicial falla, forzamos el inicio del bucle de reconexión
+                HandleConnectionLost("Fallo de conexión en el arranque de la aplicación");
             }
         }
 
@@ -127,19 +133,18 @@ namespace ImpinjMiddleware.ReaderService
         /// </summary>
         private void StartPolling()
         {
-            _pollTimer?.Change(Timeout.Infinite, Timeout.Infinite);
-            _pollTimer?.Dispose();
-            _pollTimer = null;
+            lock (_readerSync)
+            {
+                StopTimerInternal();
 
-            int intervalMs = AppSettings.ReaderPollingInterval;
+                _isPollingActive = true;
+                int intervalMs = AppSettings.ReaderPollingInterval > 0 ? AppSettings.ReaderPollingInterval : 500;
 
-            _pollTimer = new Timer(_ => PollTags(), null, 0, intervalMs);
+                // Disparo inmediato (0ms), sin repetición automática (Timeout.Infinite)
+                _pollTimer = new Timer(_ => PollTags(), null, 0, Timeout.Infinite);
+            }
 
-            Log.Information(
-                "Polling de tags iniciado para el lector {Ip} (intervalo: {Interval} ms)",
-                Ip,
-                intervalMs
-            );
+            Log.Information("Polling de tags iniciado para el lector {Ip} (intervalo: {Interval} ms)", Ip, AppSettings.ReaderPollingInterval);
         }
 
         /// <summary>
@@ -148,7 +153,7 @@ namespace ImpinjMiddleware.ReaderService
         /// </summary>
         private void PollTags()
         {
-            if (_stopping)
+            if (_stopping || !_isPollingActive)
                 return;
 
             try
@@ -161,18 +166,35 @@ namespace ImpinjMiddleware.ReaderService
 
                 lock (_readerSync)
                 {
-                    _reader.QueryTags();
+                    if (_isPollingActive && _isConnected)
+                    {
+                        _reader.QueryTags();
+                    }
                 }
             }
             catch (OctaneSdkException ex)
             {
                 Log.Error(ex, "Error de Octane SDK leyendo tags desde el lector {Ip}", Ip);
                 HandleConnectionLost("OctaneSdkException en PollTags");
+                return;
             }
             catch (Exception ex)
             {
                 Log.Error(ex, "Error inesperado leyendo tags desde el lector {Ip}", Ip);
                 HandleConnectionLost("Exception general en PollTags");
+                return;
+            }
+            finally
+            {
+                // Rearmamos el timer solo si seguimos operando
+                lock (_readerSync)
+                {
+                    if (!_stopping && _isPollingActive && _isConnected && _pollTimer != null)
+                    {
+                        int intervalMs = AppSettings.ReaderPollingInterval > 0 ? AppSettings.ReaderPollingInterval : 500;
+                        _pollTimer.Change(intervalMs, Timeout.Infinite);
+                    }
+                }
             }
         }
 
@@ -236,20 +258,20 @@ namespace ImpinjMiddleware.ReaderService
         /// <summary>
         /// Actualiza el estado, potencia y sensibilidad de una antena específica del lector actual.
         /// </summary>
-        public (bool Success, string Message, IReadOnlyList<AntennaState>? Antennas) UpdateAntennaConfig(
+         public (bool Success, string Message, IReadOnlyList<AntennaState>? Antennas) UpdateAntennaSettings(
             int portNumber,
             bool? isEnabled,
             double? txPowerInDbm,
             int? rxSensitivityInDbm)
-        {
+         {
             if (portNumber < 1 || portNumber > 4)
                 return (false, "El número de antena debe estar entre 1 y 4.", null);
 
             if (!_isConnected)
                 return (false, $"El lector {Ip} no está conectado.", GetAntennaStates());
 
-            if (txPowerInDbm.HasValue && (txPowerInDbm.Value < 10.0 || txPowerInDbm.Value > MaxTxPowerInDbm))
-                return (false, $"La potencia debe estar entre 10 y {MaxTxPowerInDbm} dBm.", GetAntennaStates());
+            if (txPowerInDbm.HasValue && (txPowerInDbm.Value < 0 || txPowerInDbm.Value > MaxTxPowerInDbm))
+                return (false, $"La potencia debe estar entre 0 y {MaxTxPowerInDbm} dBm.", GetAntennaStates());
 
             if (rxSensitivityInDbm.HasValue && (rxSensitivityInDbm.Value > -30 || rxSensitivityInDbm.Value < MaxRxSensitivityInDbm))
                 return (false, $"La sensibilidad debe estar entre -30 y {MaxRxSensitivityInDbm} dBm.", GetAntennaStates());
@@ -258,18 +280,21 @@ namespace ImpinjMiddleware.ReaderService
             {
                 lock (_readerSync)
                 {
+                    // 1. Consultar configuración actual
                     var settings = _reader.QuerySettings();
                     EnsureAntennaPorts(settings);
 
                     var antenna = settings.Antennas
                         .Cast<AntennaConfig>()
                         .FirstOrDefault(a => a.PortNumber == portNumber);
+
                     if (antenna == null)
                     {
                         antenna = new AntennaConfig { PortNumber = (ushort)portNumber };
                         settings.Antennas.Add(antenna);
                     }
 
+                    // 2. Modificar parámetros recibidos
                     if (isEnabled.HasValue)
                         antenna.IsEnabled = isEnabled.Value;
 
@@ -279,7 +304,17 @@ namespace ImpinjMiddleware.ReaderService
                     if (rxSensitivityInDbm.HasValue)
                         antenna.RxSensitivityInDbm = rxSensitivityInDbm.Value;
 
+                    // 3. Verificar si el lector estaba emitiendo RF antes del cambio
+                    bool wasStarted = _reader.QueryStatus().IsSingulating;
+
+                    // 4. Aplicar la nueva configuración al hardware
                     _reader.ApplySettings(settings);
+
+                    // 5. Reanudar emisión si estaba activo o si la antena recién se habilitó
+                    if (wasStarted || (isEnabled.HasValue && isEnabled.Value))
+                    {
+                        _reader.Start();
+                    }
                     AppSettings.SaveAntennaDefaultsForReader(Ip, BuildAntennaDefaults(settings));
                     RefreshAntennaCache(settings);
                 }
@@ -316,8 +351,8 @@ namespace ImpinjMiddleware.ReaderService
                 {
                     PortNumber = port,
                     IsEnabled = false,
-                    TxPowerInDbm = 0,
-                    RxSensitivityInDbm = (int)DefaultRxSensitivityInDbm
+                    TxPowerInDbm = DefaultTxPowerInDbm,
+                    RxSensitivityInDbm = DefaultRxSensitivityInDbm
                 })
                 .ToList();
         }
@@ -353,7 +388,7 @@ namespace ImpinjMiddleware.ReaderService
                 {
                     PortNumber = (ushort)port,
                     IsEnabled = false,
-                    TxPowerInDbm = 0,
+                    TxPowerInDbm = DefaultTxPowerInDbm,
                     RxSensitivityInDbm = DefaultRxSensitivityInDbm
                 });
             }
@@ -428,10 +463,10 @@ namespace ImpinjMiddleware.ReaderService
                         // Si está en el JSON usamos ese estado, si no, lo que diga el lector u opcionalmente false
                         IsEnabled = configJson?.IsEnabled ?? antenna?.IsEnabled ?? false,
 
-                        // Si la antena está habilitada, mostramos su potencia real. Si está apagada, mostramos 0 o su valor del JSON.
+                        // Si la antena está habilitada, mostramos su potencia real. Si está apagada, mostramos 10 o su valor del JSON.
                         TxPowerInDbm = (configJson?.IsEnabled == true)
                             ? (antenna?.TxPowerInDbm ?? configJson.TxPowerInDbm)
-                            : (configJson?.TxPowerInDbm ?? 0.0),
+                            : (configJson?.TxPowerInDbm ?? 10.0),
 
                         RxSensitivityInDbm = (configJson?.IsEnabled == true)
                             ? (int)Math.Round(antenna?.RxSensitivityInDbm ?? configJson.RxSensitivityInDbm)
@@ -470,13 +505,15 @@ namespace ImpinjMiddleware.ReaderService
             Log.Warning("Conexión perdida con el lector en la IP: {Ip}", Ip);
 
             // Tu lógica de reconexión
-            HandleConnectionLost("Evento ConnectionLost");
+            HandleConnectionLost("Evento Connection Lost");
         }
 
         private void HandleConnectionLost(string reason)
         {
             if (_stopping)
                 return;
+
+            _isConnected = false;
 
             lock (_lock)
             {
@@ -494,6 +531,7 @@ namespace ImpinjMiddleware.ReaderService
 
             try
             {
+                _isPollingActive = false;
                 _pollTimer?.Change(Timeout.Infinite, Timeout.Infinite);
                 _pollTimer?.Dispose();
                 _pollTimer = null;
@@ -503,11 +541,12 @@ namespace ImpinjMiddleware.ReaderService
                 // ignorar
             }
 
+            // Disparar el hilo de fondo
             Task.Run(async () =>
             {
-                while (!_stopping)
+                try
                 {
-                    try
+                    while (!_stopping)
                     {
                         Log.Information("Reintentando conexión con el lector {Ip}...", Ip);
 
@@ -516,21 +555,28 @@ namespace ImpinjMiddleware.ReaderService
                             lock (_lock)
                             {
                                 _isReconnecting = false;
+                                _isConnected = true;
                             }
-
-                            Log.Information("Reconectado correctamente al lector {Ip}", Ip);
+                            Log.Information("¡Reconectado correctamente al lector {Ip}!", Ip);
                             break;
                         }
-                    }
-                    catch (Exception ex)
-                    {
-                        Log.Error(ex,
-                            "Error al reconectar con el lector {Ip}, reintentando en {Seconds}s",
-                            Ip,
-                            AppSettings.ReconnectDelaySeconds);
-                    }
 
-                    await Task.Delay(TimeSpan.FromSeconds(AppSettings.ReconnectDelaySeconds));
+                        // Si ConnectInternal devolvió false, esperamos antes del siguiente intento
+                        int delay = AppSettings.ReconnectDelaySeconds > 0 ? AppSettings.ReconnectDelaySeconds : 5;
+                        await Task.Delay(TimeSpan.FromSeconds(delay));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "Error crítico en el bucle de reconexión de {Ip}", Ip);
+                }
+                finally
+                {
+                    // Resguardo: Si el bucle se rompe por un error inesperado o detención, liberamos el flag
+                    lock (_lock)
+                    {
+                        _isReconnecting = false;
+                    }
                 }
             });
         }
@@ -539,40 +585,50 @@ namespace ImpinjMiddleware.ReaderService
         {
             _stopping = true;
 
-            try
-            {
-                _pollTimer?.Change(Timeout.Infinite, Timeout.Infinite);
-                _pollTimer?.Dispose();
-                _pollTimer = null;
-            }
-            catch
-            {
-                // ignorar
-            }
+            StopTimerInternal();
 
             try
             {
                 lock (_readerSync)
                 {
+                    // Desenganchar eventos para evitar llamadas fantasma durante el apagado
+                    _reader.ConnectionLost -= OnDisconnected;
+                    _reader.TagsReported -= OnTagsReported;
+
                     if (_isConnected)
                     {
                         try { _reader.Stop(); } catch { /* ignorar */ }
-                        _reader.Disconnect();
+                        try { _reader.Disconnect(); } catch { /* ignorar */ }
                     }
 
-                    _reader.TagsReported -= OnTagsReported;
-                    _reader.ConnectionLost -= OnDisconnected;
                     _isConnected = false;
                 }
-                Log.Information("Desconectado del lector {Ip}", Ip);
-            }
-            catch (OctaneSdkException ex)
-            {
-                Log.Error(ex, "Error al desconectar del lector {Ip}", Ip);
+
+                Log.Information("Lector {Ip} desconectado explícitamente.", Ip);
             }
             catch (Exception ex)
             {
-                Log.Error(ex, "Error inesperado al desconectar del lector {Ip}", Ip);
+                Log.Error(ex, "Error al desconectar el lector {Ip}", Ip);
+            }
+        }
+
+        private void StopTimerInternal()
+        {
+            try
+            {
+                _isPollingActive = false;
+                if (_pollTimer != null)
+                {
+                    // Desactiva el timer para que no dispare más callbacks
+                    _pollTimer.Change(Timeout.Infinite, Timeout.Infinite);
+                    // Libera los recursos del timer
+                    _pollTimer.Dispose();
+                    _pollTimer = null;
+                }
+            }
+            catch
+            {
+                // Ignorar excepciones secundarias durante la destrucción del timer
             }
         }
     }

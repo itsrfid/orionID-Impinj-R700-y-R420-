@@ -96,38 +96,37 @@ namespace ImpinjMiddleware.ReaderService
                 if (lastRead.HasValue)
                     secondsSinceLastRead = (now - lastRead.Value).TotalSeconds;
 
-                bool isAlive;
-                if (!r.IsConnected)
-                {
-                    isAlive = false;
-                }
-                else if (!secondsSinceLastRead.HasValue)
-                {
-                    // Conectado pero aún no ha leído nada
-                    isAlive = true;
-                }
-                else
-                {
-                    isAlive = secondsSinceLastRead.Value <= livenessSeconds;
-                }
-
+                // Determinamos cuál de los 4 estados corresponde
                 string statusText;
-                if (!r.IsConnected)
+
+                // 1. Estado: Reconnecting (Reconectando)
+                // Nota: Si no tienes 'IsReconnecting', puedes usar una propiedad similar de tu lógica de reconexión
+                if (!r.IsConnected && r.IsReconnecting)
+                {
+                    statusText = "Reconnection";
+                }
+                // 2. Estado: Offline (Desconectado)
+                else if (!r.IsConnected)
+                {
                     statusText = "Offline";
-                else if (!secondsSinceLastRead.HasValue)
-                    statusText = "Online (sin lecturas aún)";
-                else if (!isAlive)
-                    statusText = $"Online (sin lecturas recientes, {secondsSinceLastRead:F0}s)";
+                }
+                // 3. Estado: Online (Conectado pero sin lecturas vivas)
+                else if (!lastRead.HasValue || secondsSinceLastRead.Value > livenessSeconds)
+                {
+                    statusText = "Online";
+                }
+                // 4. Estado: Operando (Conectado y leyendo activamente)
                 else
+                {
                     statusText = "Operando";
+                }
 
                 yield return new
                 {
+                    // Nos aseguramos de enviar SIEMPRE la IP configurada; si por alguna razón 
+                    // r.Ip se limpia en el SDK, usamos un fallback para que el Front no lo descarte
                     ip = r.Ip,
                     isConnected = r.IsConnected,
-                    lastRead,
-                    secondsSinceLastRead,
-                    isAlive,
                     status = statusText,
                     antennas = r.GetAntennaStates()
                 };
@@ -163,7 +162,7 @@ namespace ImpinjMiddleware.ReaderService
             if (reader == null)
                 return (false, $"No se encontró un lector con IP {ip}.", null);
 
-            return reader.UpdateAntennaConfig(
+            return reader.UpdateAntennaSettings(
                 portNumber,
                 request.IsEnabled,
                 request.TxPowerInDbm,

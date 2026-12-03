@@ -1,12 +1,12 @@
 let apiKey = "";
 // Mantiene los mismos valores de respaldo que usa el backend si faltara una antena en la respuesta.
 const DEFAULT_RX_SENSITIVITY_IN_DBM = -80;
-const DEFAULT_TX_POWER_IN_DBM = 30;
+const DEFAULT_TX_POWER_IN_DBM = 30.0;
 // Amplia el rango para respetar sensibilidades configuradas desde appsettings.json.
 const MIN_RX_SENSITIVITY_IN_DBM = -90;
 const MAX_RX_SENSITIVITY_IN_DBM = -30;
-const MIN_TX_POWER_IN_DBM = 10;
-const MAX_TX_POWER_IN_DBM = 33;
+const MIN_TX_POWER_IN_DBM = 10.0;
+const MAX_TX_POWER_IN_DBM = 33.0;
 const TX_POWER_STEP_IN_DBM = 0.25;
 
 // Inicializa el dashboard y arranca los refrescos periódicos.
@@ -235,6 +235,7 @@ function buildAntennaControls(readerIp, antennas, lastTag) {
     }).join("");
 }
 
+// Carga los lectores y arma las tarjetas con su configuración actual de antenas.
 // Carga los lectores y arma las tarjetas con su configuración actual de antenas.
 async function loadStatus() {
     const container = document.getElementById("readers-container");
