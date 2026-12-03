@@ -2,6 +2,11 @@
 
 Middleware para la gestión, monitoreo y lectura de etiquetas RFID mediante lectores **Impinj (R420 / R220)**. Puede ejecutarse en modo consola o instalarse como **Servicio de Windows**, ofreciendo un dashboard web integrado y una API REST para el control de hardware y consulta de lecturas.
 
+#Versiones
+* La rama main: tiene la versión base simplificada del middleware para Impinj R420
+* La rama ImpinjR700 : tiene la versión mas completa del middleware para el lector Impinj R700
+* La rama ImpinjR420: tiene la versión mas completa del middleware para el lector Impinj R420
+
 ## Características principales
 
 * **Monitoreo de lectores:** Visualización en tiempo real del estado (`Online` / `Offline`), dirección IP y marca de tiempo de la última lectura, con reconexión automática ante desconexiones.
